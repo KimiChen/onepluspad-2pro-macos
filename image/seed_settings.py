@@ -124,6 +124,10 @@ def files(settings, originals):
     yield updated('Library/Preferences/com.apple.SoftwareUpdate.plist', {
         'AutomaticCheckEnabled': False, 'AutomaticDownload': False, 'AutomaticallyInstallMacOSUpdates': False,
         'ConfigDataInstall': True, 'CriticalUpdateInstall': True})
+    # High performance Screen Sharing streams HEVC 4:4:4, which needs Apple's encoder; the Iris encoder's HEVC
+    # profiles end at Main 10 (Linux iris_hfi_gen2.c, inst_fw_cap_sm8550_enc). Left on, the viewer gets a black picture.
+    yield updated('Library/Preferences/com.apple.ScreenSharingServer.plist',
+                  {'hostSettings': {'preventHighPerformanceConnections': True}})
     name = settings.get('user')
     if not name:
         if settings.get('auto_login') or settings.get('accessibility_keyboard'):
