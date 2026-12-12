@@ -17,9 +17,9 @@
 | `layout-review/` | v0.8.1 安装器为什么拒绝这台设备：GPT 证据脚本、离线复核、测试，以及 #209 的草稿（`issue-body.md`，旧版是 `issue-body.prev.md`） | `fastboot --set-active=a` 会让分区 6–9 的类型 GUID 成对对调，安装器因此拒绝。已提交 [#209](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/209) |
 | `slot-backup-review/` | 改动前对 A/B 槽启动文件和 GPT 的只读备份报告，以及兼容预演。只有文本，镜像和 GPT 二进制留在本机 | 备份前后哈希一致；B 槽三个启动文件和 C.35 一致，A 槽的不一致。这份备份不含 userdata 和 super，不是完整的恢复链路 |
 | `slot-a-local-ota/` | 怎么把 A 槽切成可用：在 B 槽的 Android 里用同版本 C.35 全量包「本地安装」，附截图和 inspect 日志 | 本地安装后 A 槽正常，原版安装器的 inspect 能通过 |
-| `install/` | 全新安装（android-macos）的完整日志、`install-state.json`，以及在构建主机上打包 bundle 的脚本 | 试启动之后 `ioreg` 报错，安装中断；用 `resume --port /dev/cu.usbmodemSERIAL1` 续装成功，`boot_a` 校验通过 |
+| `install/` | 全新安装（android-macos）的完整日志、`install-state.json`、试启动用的启动菜单配置 `unixnu-trial.toml`、安装器备份清单 `installer-backup.json`（带安装前的分区表 `installer-backup-table.txt`），以及在构建主机上打包 bundle 的脚本 | 试启动之后 `ioreg` 报错，安装中断；用 `resume --port /dev/cu.usbmodemSERIAL1` 续装成功，`boot_a` 校验通过 |
 | `macos-diagnostics/` | 装好后第一次开机的 macOS 报错检查 | 没有 panic；主要问题是视频编码刷日志、coreaudiod workgroup 报错、xprotectd/mobileactivationd 反复退出 |
-| `video-encode/` | UU 远程和屏幕共享的对照实验、#210/#211 的草稿、SM8750 HEVC 4:4:4 硬件能力调查、VideoToolbox 能力探测程序（`tools/vtprobe.swift`） | 已提交 [#210](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/210)、[#211](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/211)。这块 VPU 不能硬件编码 HEVC 4:4:4 |
+| `video-encode/` | UU 远程和屏幕共享的对照实验、#210/#211 的草稿、SM8750 HEVC 4:4:4 硬件能力调查；`tools/` 里是 VideoToolbox 能力探测程序和测量脚本，`data/` 里是屏幕共享 15 分钟的监控记录 | 已提交 [#210](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/210)、[#211](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/211)。这块 VPU 不能硬件编码 HEVC 4:4:4 |
 
 ## 脱敏
 
@@ -34,8 +34,9 @@
 
 分区类型 GUID 保留了，#209 的分析要用到它们。
 
-有两点要注意：
+有三点要注意：
 - 脚本里的路径也被替换成了 `$WORK`，所以 `layout-review/` 里的脚本不能直接运行。
+- `installer-backup.json` 里的 `table_sha256` 和 `gpt_sha256` 是对原始文件算的，和脱敏后的文本对不上。
 - 分区镜像、GPT 二进制备份和安装 bundle 都没有放进来，它们还在本机原来的位置。
 
 ## 待办
@@ -44,3 +45,19 @@
 - #210 的修法：给 `ProfileLevel` 补上可选值列表，并让 HEVC 编码器支持按 `ProfileLevel` 选择。代码要改在外层 fork 里。
 - #211 的修法：`pump()` 改用不打日志的故障检查。
 - UU 远程的低延迟码率控制为什么建不起会话（报 -12902），还没查清。
+
+## 接手说明
+
+- **构建**：只能在 x86_64 Linux 上跑，需要 Docker 和 KVM。Apple Silicon 的 Mac 上没有 Docker 和 `/dev/kvm`，构建不了。打包的步骤见 `install/build-android-macos-bundle.sh`。
+- **安装和升级**：在 Mac 上用 `tools/install` 完成。这台平板装了 Android，不要在 ColorOS 里做 OTA（见上游 #170）。如果安装中途因为 `ioreg` 报错停下，用 `resume` 加 `--port` 指定串口续装，详见 `slot-a-local-ota/README.md` 的「后续」一节。
+- **连平板**：`ssh erhai@10.0.22.120`（用密钥登录）。查系统日志要用 `/usr/bin/log`。
+- **测量脚本**：`video-encode/tools/` 里的 `.sh` 都在平板上运行，比如：
+
+  ```sh
+  ssh erhai@10.0.22.120 'bash -s' < video-encode/tools/measure.sh
+  ```
+
+  - `measure.sh`：最近 30 秒的故障快照数、内核日志行数、CPU 占用。
+  - `watch.sh`：每 15 秒记录一次，持续 15 分钟。
+  - `log-encoder-*.sh`：查编码会话的建立、属性设置和错误。里面写死了当天的时间窗口，换时间要先改。
+- **改代码**：在 fork 的 `main` 上切新分支，不要从这个分支切。按 `AGENTS.md` 的流程写计划文件，并跑 `tools/pr-check`。另外，未经设备主人明确同意，不要对平板执行命令。

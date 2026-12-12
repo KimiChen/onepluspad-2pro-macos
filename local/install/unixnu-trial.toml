@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+version = 1
+
+[boot]
+default = "macos"
+timeout = 5
+fallback_timeout = 15
+connect_all = true
+
+[ui]
+title = "OnePlus Pad 2 Pro"
+console = "graphics"
+layout = "auto"
+
+[[entry]]
+id = "macos"
+title = "macOS"
+type = "xnu"
+path = "/EFI/DARWIN/BOOT.BIN"
+args = "piano-reset-after=180"
+
+[[entry]]
+id = "android"
+title = "Android"
+type = "action"
+action = "android"
+
+[[entry]]
+id = "reset"
+title = "Restart"
+type = "action"
+action = "reset"
+
+[[entry]]
+id = "shutdown"
+title = "Power off"
+type = "action"
+action = "shutdown"
+
+[[entry]]
+id = "fastboot"
+title = "Fastboot"
+type = "action"
+action = "fastboot"

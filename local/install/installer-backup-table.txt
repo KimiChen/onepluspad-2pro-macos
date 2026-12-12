@@ -1,0 +1,143 @@
+MODEL=OnePlus Pad 2 Pro
+CMDLINE=rdinit=/init erhai.installer=1 console=tty0 panic=10 softlockup_panic=1 cpuidle.off=1 oplusboot.mode=normal phx_rus_conf.main_on=1 phx_rus_conf.recovery_method=2 phx_rus_conf.kernel_time=240 phx_rus_conf.android_time=250 oplusboot.prjname=24926 oplusboot.serialno=SERIAL oplusboot.rpmb_enabled=1 oplus.avbkeysha256=1799b97e6a3d4daa0e76710d7492aaccc97ea12d9673fc58e72ce7d3ab16d8c6 oplusboot.secure_type=3 device_info.ddr_info=1|10|0|6|16 stack_depot_disable=off oplus_region=151 oplusboot.verifiedbootstate=orange androidboot.verifiedbootstate=orange androidboot.keymaster=1 androidboot.vbmeta.device=PARTUUID=<redacted> androidboot.vbmeta.avb_version=1.2 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=19712 androidboot.vbmeta.digest=f582085e448e236cd52b4fe416e5ffdb74dadbc1040d033e2084029c4a946aeb androidboot.veritymode=enforcing androidboot.veritymode.managed=yes androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=SERIAL androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_XN242_P_D_A0024_vid:PanelID-0x00C18000:PanelSN-0x0000000000000000: oplus_bsp_tp_custom.dsi_display0=mdss_dsi_panel_XN242_P_D_A0024_vid:novatek,nf_nt36536 touch_panel0=0:novatek,nf_nt36536: androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=5 androidboot.dtb_idx=0 androidboot.force_normal_boot=1
+SECTOR=4096
+TABLE
+Disk /dev/sda: 124196864 sectors, 473.8 GiB
+Model: KLUFG4NHHB-F0G1 
+Sector size (logical/physical): 4096/4096 bytes
+Disk identifier (GUID): <redacted>
+Partition table holds up to 32 entries
+Main partition table begins at sector 2 and ends at sector 2
+First usable sector is 6, last usable sector is 124196858
+Partitions will be aligned on 2-sector boundaries
+Total free space is 0 sectors (0 bytes)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1               6               7   8.0 KiB     A02C  ssd
+   2               8           16391   64.0 MiB    A026  persist
+   3           16392           16647   1024.0 KiB  A01F  misc
+   4           16648           16775   512.0 KiB   A02D  keystore
+   5           16776           16903   512.0 KiB   FFFF  frp
+   6           16904           16919   64.0 KiB    FFFF  vbmeta_system_a
+   7           16920           16935   64.0 KiB    FFFF  vbmeta_system_b
+   8           16936           16951   64.0 KiB    FFFF  vbmeta_vendor_a
+   9           16952           16967   64.0 KiB    FFFF  vbmeta_vendor_b
+  10           16968           33351   64.0 MiB    FFFF  metadata
+  11           33352           98887   256.0 MiB   A01C  rawdump
+  12           98888          107243   32.6 MiB    FFFF  splash_odm
+  13          107244          369387   1024.0 MiB  FFFF  hybridswap
+  14          369388         3617585   12.4 GiB    FFFF  super
+  15         3617586       124196858   460.0 GiB   A03A  userdata
+Partition GUID code: 2C86E742-745E-4FDD-BFD8-B6A7AC638772 (Android SSD)
+Partition unique GUID: <redacted>
+First sector: 6 (at 24.0 KiB)
+Last sector: 7 (at 28.0 KiB)
+Partition size: 2 sectors (8.0 KiB)
+Attribute flags: 0000000000000000
+Partition name: 'ssd'
+Partition GUID code: 6C95E238-E343-4BA8-B489-8681ED22AD0B (Android persist)
+Partition unique GUID: <redacted>
+First sector: 8 (at 32.0 KiB)
+Last sector: 16391 (at 64.0 MiB)
+Partition size: 16384 sectors (64.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'persist'
+Partition GUID code: 82ACC91F-357C-4A68-9C8F-689E1B1A23A1 (Android misc 1)
+Partition unique GUID: <redacted>
+First sector: 16392 (at 64.0 MiB)
+Last sector: 16647 (at 65.0 MiB)
+Partition size: 256 sectors (1024.0 KiB)
+Attribute flags: 0000000000000000
+Partition name: 'misc'
+Partition GUID code: DE7D4029-0F5B-41C8-AE7E-F6C023A02B33 (Android keystore)
+Partition unique GUID: <redacted>
+First sector: 16648 (at 65.0 MiB)
+Last sector: 16775 (at 65.5 MiB)
+Partition size: 128 sectors (512.0 KiB)
+Attribute flags: 0000000000000000
+Partition name: 'keystore'
+Partition GUID code: 91B72D4D-71E0-4CBF-9B8E-236381CFF17A (Unknown)
+Partition unique GUID: <redacted>
+First sector: 16776 (at 65.5 MiB)
+Last sector: 16903 (at 66.0 MiB)
+Partition size: 128 sectors (512.0 KiB)
+Attribute flags: 0000000000000000
+Partition name: 'frp'
+Partition GUID code: 1344859D-3A6A-4C14-A316-9E696B3A5400 (Unknown)
+Partition unique GUID: <redacted>
+First sector: 16904 (at 66.0 MiB)
+Last sector: 16919 (at 66.1 MiB)
+Partition size: 16 sectors (64.0 KiB)
+Attribute flags: 1004000000000000
+Partition name: 'vbmeta_system_a'
+Partition GUID code: FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A (Unknown)
+Partition unique GUID: <redacted>
+First sector: 16920 (at 66.1 MiB)
+Last sector: 16935 (at 66.2 MiB)
+Partition size: 16 sectors (64.0 KiB)
+Attribute flags: 1000000000000000
+Partition name: 'vbmeta_system_b'
+Partition GUID code: 5A33B410-CD1F-4987-A6F3-1E6282A671D1 (Unknown)
+Partition unique GUID: <redacted>
+First sector: 16936 (at 66.2 MiB)
+Last sector: 16951 (at 66.2 MiB)
+Partition size: 16 sectors (64.0 KiB)
+Attribute flags: 0004000000000000
+Partition name: 'vbmeta_vendor_a'
+Partition GUID code: FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A (Unknown)
+Partition unique GUID: <redacted>
+First sector: 16952 (at 66.2 MiB)
+Last sector: 16967 (at 66.3 MiB)
+Partition size: 16 sectors (64.0 KiB)
+Attribute flags: 0000000000000000
+Partition name: 'vbmeta_vendor_b'
+Partition GUID code: 988A98C9-2910-4123-AAEC-1CF6B1BC28F9 (Unknown)
+Partition unique GUID: <redacted>
+First sector: 16968 (at 66.3 MiB)
+Last sector: 33351 (at 130.3 MiB)
+Partition size: 16384 sectors (64.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'metadata'
+Partition GUID code: 66C9B323-F7FC-48B6-BF96-6F32E335A428 (Android RAM dump)
+Partition unique GUID: <redacted>
+First sector: 33352 (at 130.3 MiB)
+Last sector: 98887 (at 386.3 MiB)
+Partition size: 65536 sectors (256.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'rawdump'
+Partition GUID code: 0F067530-C185-41B8-AE6E-81FB2C3DD282 (Unknown)
+Partition unique GUID: <redacted>
+First sector: 98888 (at 386.3 MiB)
+Last sector: 107243 (at 418.9 MiB)
+Partition size: 8356 sectors (32.6 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'splash_odm'
+Partition GUID code: 19BD2752-DBDE-477E-AB4E-4E5F8246FFC1 (Unknown)
+Partition unique GUID: <redacted>
+First sector: 107244 (at 418.9 MiB)
+Last sector: 369387 (at 1.4 GiB)
+Partition size: 262144 sectors (1024.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'hybridswap'
+Partition GUID code: 89A12DE1-5E41-4CB3-8B4C-B1441EB5DA38 (Unknown)
+Partition unique GUID: <redacted>
+First sector: 369388 (at 1.4 GiB)
+Last sector: 3617585 (at 13.8 GiB)
+Partition size: 3248198 sectors (12.4 GiB)
+Attribute flags: 0000000000000000
+Partition name: 'super'
+Partition GUID code: 1B81E7E6-F50D-419B-A739-2AEEF8DA3335 (Android user data)
+Partition unique GUID: <redacted>
+First sector: 3617586 (at 13.8 GiB)
+Last sector: 124196858 (at 473.8 GiB)
+Partition size: 120579273 sectors (460.0 GiB)
+Attribute flags: 0000000000000000
+Partition name: 'userdata'
+MOUNTS
+rootfs / rootfs rw,size=7576672k,nr_inodes=1894168 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=7576672k,nr_inodes=1894168,mode=755 0 0
+none /sys/fs/pstore pstore rw,relatime 0 0
+tmpfs /run tmpfs rw,relatime 0 0
+configfs /sys/kernel/config configfs rw,relatime 0 0
