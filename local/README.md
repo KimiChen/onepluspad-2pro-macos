@@ -5,6 +5,7 @@
 - **设备**：OnePlus Pad 2 Pro（OPD2413），16 GB / 512 GB，国行
 - **ColorOS**：`OPD2413_16.0.10.600`（C.35）
 - **项目版本**：onepluspad-2pro-macos v0.8.1（`38402cfe6c13`），布局 android-macos（Android userdata 16 GiB）
+- **平板 macOS 的局域网地址**：`10.0.22.120`，SSH 用户 `erhai`，用密钥登录（密钥位置不记录）
 - **安装主机**：Apple M4 Mac
 - **构建主机**：x86_64 Linux + Docker + KVM，文件里写作 `BUILD_HOST`
 
