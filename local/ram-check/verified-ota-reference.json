@@ -1,0 +1,24 @@
+{
+  "reference_only": true,
+  "partial_update": true,
+  "source": "C.35 verified OTA",
+  "compared_at_runtime": false,
+  "files_extracted": false,
+  "images": {
+    "boot": {
+      "image_bytes": 100663296,
+      "operations": 48,
+      "all_ranges_and_hashes_verified": true
+    },
+    "init_boot": {
+      "image_bytes": 8388608,
+      "operations": 4,
+      "all_ranges_and_hashes_verified": true
+    },
+    "vendor_boot": {
+      "image_bytes": 100663296,
+      "operations": 48,
+      "all_ranges_and_hashes_verified": true
+    }
+  }
+}

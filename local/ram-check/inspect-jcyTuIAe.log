@@ -1,0 +1,37 @@
+HOST /opt/homebrew/bin/fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.009s
+HOST /opt/homebrew/bin/fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST /opt/homebrew/bin/fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST /opt/homebrew/bin/fastboot -s SERIAL boot $WORK/erhai-v0.8.1.8VvJhLRg/artifacts/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.262s]
+Booting                                            OKAY [  0.290s]
+Finished. Total time: 2.587s
+SERIAL installer-device inspect
+Traceback (most recent call last):
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/install", line 10, in <module>
+    cli()
+    ~~~^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/main.py", line 1197, in cli
+    app.connect()
+    ~~~~~~~~~~~^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/main.py", line 155, in connect
+    self.wait_ram_session(timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/main.py", line 174, in wait_ram_session
+    self.existing = validate(self.table)
+                    ~~~~~~~~^^^^^^^^^^^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/layout.py", line 113, in validate
+    need((part.number, part.first, part.last, part.name, part.kind) ==
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         (fixed['number'], fixed['first'], fixed['last'], fixed['name'], fixed['type']),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         f'Protected partition {part.number} differs from the supported layout')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/layout.py", line 41, in need
+    raise ValueError(message)
+ValueError: Protected partition 6 differs from the supported layout

@@ -1,0 +1,55 @@
+{
+  "official_inspect": "REJECTED: Protected partition 6 differs from the supported layout",
+  "mounts": [
+    [
+      "rootfs",
+      "/",
+      "rootfs",
+      6
+    ],
+    [
+      "proc",
+      "/proc",
+      "proc",
+      6
+    ],
+    [
+      "sysfs",
+      "/sys",
+      "sysfs",
+      6
+    ],
+    [
+      "devtmpfs",
+      "/dev",
+      "devtmpfs",
+      6
+    ],
+    [
+      "none",
+      "/sys/fs/pstore",
+      "pstore",
+      6
+    ],
+    [
+      "tmpfs",
+      "/run",
+      "tmpfs",
+      6
+    ],
+    [
+      "configfs",
+      "/sys/kernel/config",
+      "configfs",
+      6
+    ]
+  ],
+  "type_differences": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "disk_ro": "1",
+  "current_ram_only": true
+}

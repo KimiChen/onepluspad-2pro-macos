@@ -1,0 +1,63 @@
+{
+  "format": 2,
+  "layout": "macos",
+  "version": "0.8.1",
+  "disk_bytes": 475611004928,
+  "root_code_sha256": "c1b493927e518956e579504fd82f5a30477d2711c6fe9f893722f25d7cb88934",
+  "root_inputs_sha256": "00591a530e5331bca33c2f015e9631530d92e657cec3fc7be1bdd8a32c8518a3",
+  "memory_sha256": "0da92c1d0daa0a8189e7aec4ac0aaef19801f34d391dd3731cda5d6b8944ac72",
+  "project_sha256": "4c784dc88256a154667b1817039f4c4e1af35378b7919b19899d4a307010c107",
+  "store_bytes": 475625664512,
+  "files": {
+    "payload": {
+      "name": "BOOT.BIN",
+      "bytes": 165341344,
+      "sha256": "73bd7429e1233d6bed0b5a770825ec310d0306dcc2505f698807ee8485f6b1c0"
+    },
+    "installer": {
+      "name": "installer.img",
+      "bytes": 100663296,
+      "sha256": "6bae841c41c709d0cc8e4793f2d81c4e2e7585f5f296489a1695dc0bdc57e71a"
+    },
+    "stage0": {
+      "name": "stage0.bin",
+      "bytes": 13816,
+      "sha256": "ba96291d3382fdc969b7e47d30156e10ae50ffe13a6fb0aac2ede9f9a6723c70"
+    },
+    "uefi_esp": {
+      "name": "uefi-esp.img",
+      "bytes": 3076096,
+      "sha256": "8f6ad360c5b837e463fe1d9186b3ddf4af6c45a06079f2ce601eddd7ea3d4de3"
+    },
+    "uni_xnu_efi": {
+      "name": "UniXNU.efi",
+      "bytes": 197632,
+      "sha256": "e757a28b92982e9839d2e50b5747318f2fede1be1b217b4f9208f16a3597255e"
+    },
+    "unixnu_toml": {
+      "name": "unixnu.toml",
+      "bytes": 532,
+      "sha256": "7fa97b86e09ed6c17a42045ed270b1a0a76c2190d90a971e2c0922676d2218ee"
+    },
+    "disk": {
+      "name": "disk.sparse",
+      "bytes": 22500740220,
+      "sha256": "ccb616939499cec21bae63fddd6f7d0fdfaf6637c3f227c3c8d990d5211e6746"
+    },
+    "disk_header": {
+      "name": "disk-header.sparse",
+      "bytes": 4148,
+      "sha256": "77f160a224e64cf62717ccc505f631071f30313be1491bd793aae7b7ceb63e9d"
+    },
+    "version": {
+      "name": "VERSION",
+      "bytes": 398,
+      "sha256": "9024ef4d8939b076b39884fbcfaf9c656c1f31bb2b7ba0c48a33f55001d64cae"
+    },
+    "esp": {
+      "name": "esp.fat",
+      "bytes": 1073741824,
+      "sha256": "617300c1dc28444562203ef5cca9135524c16f0c8603ea0f4a807fefa057d7da"
+    }
+  }
+}

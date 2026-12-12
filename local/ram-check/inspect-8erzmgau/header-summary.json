@@ -1,0 +1,29 @@
+{
+  "official_inspect": "REJECTED: Protected partition 6 differs from the supported layout",
+  "primary": {
+    "current": 1,
+    "alternate": 124196863,
+    "first": 6,
+    "last": 124196858,
+    "header_size": 92,
+    "table_lba": 2,
+    "count": 32,
+    "stride": 128,
+    "header_crc": true,
+    "table_crc": true,
+    "nonzero_padding": false
+  },
+  "secondary": {
+    "current": 124196863,
+    "alternate": 1,
+    "first": 6,
+    "last": 124196858,
+    "header_size": 92,
+    "table_lba": 124196859,
+    "count": 32,
+    "stride": 128,
+    "header_crc": true,
+    "table_crc": true,
+    "nonzero_padding": false
+  }
+}

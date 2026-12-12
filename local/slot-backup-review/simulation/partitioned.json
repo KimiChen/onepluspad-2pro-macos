@@ -1,0 +1,56 @@
+{
+  "allocated": 204800,
+  "primary": {
+    "here": 1,
+    "other": 124196863,
+    "first": 6,
+    "last": 124196858,
+    "array_at": 2,
+    "count": 32,
+    "entry_size": 128,
+    "header_crc_ok": true,
+    "array_crc_ok": true,
+    "disk_guid_ok": true,
+    "first14_entries_exact": true,
+    "all_entries_expected": true
+  },
+  "backup": {
+    "here": 124196863,
+    "other": 1,
+    "first": 6,
+    "last": 124196858,
+    "array_at": 124196859,
+    "count": 32,
+    "entry_size": 128,
+    "header_crc_ok": true,
+    "array_crc_ok": true,
+    "disk_guid_ok": true,
+    "first14_entries_exact": true,
+    "all_entries_expected": true
+  },
+  "arrays_at_requested_offsets_match": true,
+  "extra_nonzero_lbas": [],
+  "pmbr_exact": false,
+  "pmbr_entry": "00000200eeffffff01000000ff176707",
+  "pmbr_signature": "55aa",
+  "pmbr_matches_live_backup": true,
+  "pmbr_byte_offsets_changed": [
+    448,
+    459,
+    460,
+    461
+  ],
+  "pmbr_outside_entry_identical": true,
+  "pmbr_protective": true,
+  "diff_lbas_vs_stock": [
+    0,
+    1,
+    2,
+    124196859,
+    124196863
+  ],
+  "num_diff_lbas_vs_stock": 5,
+  "first14_content_exact": true,
+  "all_user_lbas_exact": true,
+  "entire_disk_identical": false
+}

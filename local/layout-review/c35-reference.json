@@ -1,0 +1,31 @@
+{
+  "images": {
+    "boot": {
+      "bytes": 100663296,
+      "sha256": "ccbe7c52dd24eae48c6a6bd740e4f879f54745f5f6275420c1cfda28f8c52fc9"
+    },
+    "init_boot": {
+      "bytes": 8388608,
+      "sha256": "1b105412edbac6c0569c2cbba277afa9f4dd183e1b1611784cb0f36bd4023b05"
+    },
+    "vbmeta": {
+      "bytes": 12288,
+      "sha256": "d3a3e81c3d0366cea1171f71d5c41e31d3385db4f529e214c669b2d433bcb89b"
+    },
+    "vbmeta_system": {
+      "bytes": 4096,
+      "sha256": "db69475fcc4375b2a294f2d750f4848a3c26046f58b776b5cf16f1544f2d6fbd"
+    },
+    "vbmeta_vendor": {
+      "bytes": 4096,
+      "sha256": "a53b01dc9d6c9d34510574b281d6da4b0f3153830fb23ea4833352b5e190e101"
+    },
+    "vendor_boot": {
+      "bytes": 100663296,
+      "sha256": "9ee7f46352584216dabe782205d818afaa6d5bd5612c3f02054677cd25abcd28"
+    }
+  },
+  "package_sha256": "d923df1581b58ac4460bef025bf8d47039fe56c2653bd7133753bf005b6afbb9",
+  "partial_update": true,
+  "purpose": "Compare only the byte lengths listed in the signed package. No device data or installation authorization."
+}

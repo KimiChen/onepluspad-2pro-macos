@@ -1,0 +1,45 @@
+# 本机研究记录（OPD2413）
+
+本机研究过程中留下的材料和结论。这个目录只提交在 fork 的 `local-research` 分支上，不进 `main`，也不进发给上游的 PR。
+
+- **设备**：OnePlus Pad 2 Pro（OPD2413），16 GB / 512 GB，国行
+- **ColorOS**：`OPD2413_16.0.10.600`（C.35）
+- **项目版本**：onepluspad-2pro-macos v0.8.1（`38402cfe6c13`），布局 android-macos（Android userdata 16 GiB）
+- **安装主机**：Apple M4 Mac
+- **构建主机**：x86_64 Linux + Docker + KVM，文件里写作 `BUILD_HOST`
+
+## 时间线与目录
+
+| 目录 | 内容 | 结论 |
+|---|---|---|
+| `ram-check/` | 第一轮「仅 macOS」布局的构建，以及用 RAM 安装器做的实机只读检查（inspect 报告） | 安装包构建完成，但原版分区检查在第 6 项拒绝，原因和 #209 相同 |
+| `layout-review/` | v0.8.1 安装器为什么拒绝这台设备：GPT 证据脚本、离线复核、测试，以及 #209 的草稿（`issue-body.md`，旧版是 `issue-body.prev.md`） | `fastboot --set-active=a` 会让分区 6–9 的类型 GUID 成对对调，安装器因此拒绝。已提交 [#209](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/209) |
+| `slot-backup-review/` | 改动前对 A/B 槽启动文件和 GPT 的只读备份报告，以及兼容预演。只有文本，镜像和 GPT 二进制留在本机 | 备份前后哈希一致；B 槽三个启动文件和 C.35 一致，A 槽的不一致。这份备份不含 userdata 和 super，不是完整的恢复链路 |
+| `slot-a-local-ota/` | 怎么把 A 槽切成可用：在 B 槽的 Android 里用同版本 C.35 全量包「本地安装」，附截图和 inspect 日志 | 本地安装后 A 槽正常，原版安装器的 inspect 能通过 |
+| `install/` | 全新安装（android-macos）的完整日志、`install-state.json`，以及在构建主机上打包 bundle 的脚本 | 试启动之后 `ioreg` 报错，安装中断；用 `resume --port /dev/cu.usbmodemSERIAL1` 续装成功，`boot_a` 校验通过 |
+| `macos-diagnostics/` | 装好后第一次开机的 macOS 报错检查 | 没有 panic；主要问题是视频编码刷日志、coreaudiod workgroup 报错、xprotectd/mobileactivationd 反复退出 |
+| `video-encode/` | UU 远程和屏幕共享的对照实验、#210/#211 的草稿、SM8750 HEVC 4:4:4 硬件能力调查、VideoToolbox 能力探测程序（`tools/vtprobe.swift`） | 已提交 [#210](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/210)、[#211](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/211)。这块 VPU 不能硬件编码 HEVC 4:4:4 |
+
+## 脱敏
+
+从原始位置拷过来时做了以下替换：
+
+| 原内容 | 替换为 |
+|---|---|
+| 设备序列号 | `SERIAL` |
+| 磁盘 GUID、分区唯一 GUID、vbmeta 的 PARTUUID | `<redacted>` |
+| 本机工作目录 | `$WORK` |
+| 构建主机地址 | `BUILD_HOST` |
+
+分区类型 GUID 保留了，#209 的分析要用到它们。
+
+有两点要注意：
+- 脚本里的路径也被替换成了 `$WORK`，所以 `layout-review/` 里的脚本不能直接运行。
+- 分区镜像、GPT 二进制备份和安装 bundle 都没有放进来，它们还在本机原来的位置。
+
+## 待办
+
+- 平板上 erhai 账号还是默认密码，屏幕共享也开着。
+- #210 的修法：给 `ProfileLevel` 补上可选值列表，并让 HEVC 编码器支持按 `ProfileLevel` 选择。代码要改在外层 fork 里。
+- #211 的修法：`pump()` 改用不打日志的故障检查。
+- UU 远程的低延迟码率控制为什么建不起会话（报 -12902），还没查清。

@@ -1,0 +1,51 @@
+{
+  "purpose": "private evidence and recovery copies only",
+  "source": "A-selected v0.8.1 authenticated RAM session",
+  "installer_restore_compatible": false,
+  "files": {
+    "gpt/first-6-lba.bin": {
+      "sha256": "b30623fb14a19b0dbb7161eca6a7a1d584d632f1ba2503c4c8f928e5aa174807",
+      "bytes": 24576
+    },
+    "gpt/gpt.bin": {
+      "sha256": "c06fc273fe6f113534881f4d8109808bc7c3f2a1ec25795f6bee87f37da4da3c",
+      "bytes": 5632
+    },
+    "gpt/last-5-lba.bin": {
+      "sha256": "a98399ce1508571960bc1f169eabe0a2103cd6b30dc48e05ead40b71504313bd",
+      "bytes": 20480
+    },
+    "gpt/table.txt": {
+      "sha256": "8c40ead22b232dc14daa1b4dcf986a1c04836c52c5745a5d73a5791fff699955",
+      "bytes": 7860
+    },
+    "memory.json": {
+      "sha256": "e0200fe1c363485dadf58898849a2925d5e4e562bffe5e618b58c2ecac78a738",
+      "bytes": 648
+    },
+    "slot-a/boot_a.img": {
+      "sha256": "8eedb8745497cd7a4a9000714c11ba3b03d5eddf73a5beec94c6d3892e8414d8",
+      "bytes": 100663296
+    },
+    "slot-a/init_boot_a.img": {
+      "sha256": "e616da8650ca65f088faf4f83249a9f7f55a61eff0ed351b80a2dfac9deccfc4",
+      "bytes": 8388608
+    },
+    "slot-a/vendor_boot_a.img": {
+      "sha256": "e3515c9a97ef32cde7dc76d8d22d7359429fc5de5d21a8c1864b080fa58063f0",
+      "bytes": 100663296
+    },
+    "slot-b/boot_b.img": {
+      "sha256": "ccbe7c52dd24eae48c6a6bd740e4f879f54745f5f6275420c1cfda28f8c52fc9",
+      "bytes": 100663296
+    },
+    "slot-b/init_boot_b.img": {
+      "sha256": "1b105412edbac6c0569c2cbba277afa9f4dd183e1b1611784cb0f36bd4023b05",
+      "bytes": 8388608
+    },
+    "slot-b/vendor_boot_b.img": {
+      "sha256": "9ee7f46352584216dabe782205d818afaa6d5bd5612c3f02054677cd25abcd28",
+      "bytes": 100663296
+    }
+  }
+}

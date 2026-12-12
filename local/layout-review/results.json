@@ -1,0 +1,61 @@
+{
+  "synthetic_fixture": true,
+  "live_install_supported": false,
+  "upstream_refusal": "Protected partition 6 differs from the supported layout",
+  "type_vectors": 81,
+  "results": {
+    "rejected": 79,
+    "v0.8.1": 1,
+    "observed-model": 1
+  },
+  "matches": [
+    [
+      "v0.8.1",
+      [
+        "1344859D",
+        "FE3AB853",
+        "5A33B410",
+        "FE3AB853"
+      ]
+    ],
+    [
+      "observed-model",
+      [
+        "FE3AB853",
+        "1344859D",
+        "FE3AB853",
+        "5A33B410"
+      ]
+    ]
+  ],
+  "negative_checks": 156,
+  "simulated_plan": {
+    "protected_unchanged": true,
+    "affected": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "tail_bytes": {
+      "userdata": 17179869184,
+      "macos_esp": 1073741824,
+      "macos_nvram": 8388608,
+      "macos": 475625664512
+    }
+  },
+  "simulated_acceptance_passed": {
+    "v0.8.1": {
+      "upstream": 8,
+      "extra": 2,
+      "connection_refusals": 3,
+      "identity_refusals": 6
+    },
+    "observed-model": {
+      "upstream": 8,
+      "extra": 2,
+      "connection_refusals": 3,
+      "identity_refusals": 6
+    }
+  }
+}

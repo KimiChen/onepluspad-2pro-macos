@@ -1,0 +1,50 @@
+{
+  "model": "OnePlus Pad 2 Pro",
+  "sectors": 124196864,
+  "last": 124196858,
+  "count": 15,
+  "result": "REJECTED: Protected partition 6 differs from the supported layout",
+  "differences": [
+    {
+      "partition": 6,
+      "actual_name": "vbmeta_system_a",
+      "expected_and_observed": {
+        "type": [
+          "1344859D-3A6A-4C14-A316-9E696B3A5400",
+          "FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A"
+        ]
+      }
+    },
+    {
+      "partition": 7,
+      "actual_name": "vbmeta_system_b",
+      "expected_and_observed": {
+        "type": [
+          "FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A",
+          "1344859D-3A6A-4C14-A316-9E696B3A5400"
+        ]
+      }
+    },
+    {
+      "partition": 8,
+      "actual_name": "vbmeta_vendor_a",
+      "expected_and_observed": {
+        "type": [
+          "5A33B410-CD1F-4987-A6F3-1E6282A671D1",
+          "FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A"
+        ]
+      }
+    },
+    {
+      "partition": 9,
+      "actual_name": "vbmeta_vendor_b",
+      "expected_and_observed": {
+        "type": [
+          "FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A",
+          "5A33B410-CD1F-4987-A6F3-1E6282A671D1"
+        ]
+      }
+    }
+  ],
+  "userdata_bytes": 493892702208
+}

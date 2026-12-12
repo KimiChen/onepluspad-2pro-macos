@@ -1,0 +1,38 @@
+{
+  "boot_a": {
+    "no_install_or_linux_markers": true,
+    "header": true,
+    "footer": true,
+    "avb_metadata_parsed": true,
+    "reported_patch_date": "2026-01-01"
+  },
+  "init_boot_a": {
+    "header": true,
+    "footer": true,
+    "avb_metadata_parsed": true,
+    "reported_patch_date": "2026-01-01"
+  },
+  "vendor_boot_a": {
+    "header": true,
+    "footer": true,
+    "avb_metadata_parsed": true
+  },
+  "boot_b": {
+    "no_install_or_linux_markers": true,
+    "header": true,
+    "footer": true,
+    "avb_metadata_parsed": true,
+    "reported_patch_date": "2026-09-01"
+  },
+  "init_boot_b": {
+    "header": true,
+    "footer": true,
+    "avb_metadata_parsed": true,
+    "reported_patch_date": "2026-09-01"
+  },
+  "vendor_boot_b": {
+    "header": true,
+    "footer": true,
+    "avb_metadata_parsed": true
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "mode": "offline read-only planning on recorded device data",
+  "supported_by_original_installer": false,
+  "upstream_refusal": "Protected partition 6 differs from the supported layout",
+  "apply_authorized": false,
+  "device_access": false,
+  "manifest_sha256": "1f3a1cfc60c9947be4868468208544d5e3be129e6d57a0929f53c5a24a099d1c",
+  "memory_matches": true,
+  "verified_backup_files": 11,
+  "c35_image_matches": {
+    "a": {
+      "boot": false,
+      "init_boot": false,
+      "vendor_boot": false
+    },
+    "b": {
+      "boot": true,
+      "init_boot": true,
+      "vendor_boot": true
+    }
+  },
+  "pmbr_different_offsets": [
+    448,
+    459,
+    460,
+    461
+  ],
+  "gpt_headers_and_arrays_match_archive": true,
+  "known_pair_order_only": true,
+  "all_single_entry_variations_rejected": true,
+  "protected_entries_unchanged": true,
+  "userdata_identity_preserved": true,
+  "metadata_and_userdata_would_be_erased": true,
+  "planned_boot_a_writes": 2,
+  "boot_b_targeted": false,
+  "deletions": [
+    15
+  ],
+  "creations": [
+    15,
+    16,
+    17,
+    18
+  ],
+  "projected": [
+    {
+      "index": 15,
+      "name": "userdata",
+      "first_lba": 3617586,
+      "last_lba": 7811889,
+      "bytes": 17179869184
+    },
+    {
+      "index": 16,
+      "name": "macos_esp",
+      "first_lba": 7813120,
+      "last_lba": 8075263,
+      "bytes": 1073741824
+    },
+    {
+      "index": 17,
+      "name": "macos_nvram",
+      "first_lba": 8075264,
+      "last_lba": 8077311,
+      "bytes": 8388608
+    },
+    {
+      "index": 18,
+      "name": "macos",
+      "first_lba": 8077312,
+      "last_lba": 124196858,
+      "bytes": 475625664512
+    }
+  ]
+}

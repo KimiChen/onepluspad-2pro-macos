@@ -1,0 +1,6 @@
+{
+  "official_inspect": "REJECTED: Protected partition 6 differs from the supported layout",
+  "error_type": "ValueError",
+  "stage": "verify",
+  "check": "Unexpected partition array dimensions"
+}

@@ -1,0 +1,65 @@
+{
+  "official_inspect": "REJECTED: Protected partition 6 differs from the supported layout",
+  "diagnostics": {
+    "project_validation": "REJECTED: Protected partition 6 differs from the supported layout",
+    "type_order": "observed-pair-order",
+    "different_type_entries": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "both_gpt_crcs_and_tables_match_report": true,
+    "userdata_bytes": 493892702208,
+    "diagnostic_only": true,
+    "write_authorized": false,
+    "a_boot_images_compared_to_C35": {
+      "boot_a": "content differs",
+      "init_boot_a": "content differs",
+      "vendor_boot_a": "content differs"
+    },
+    "memory_same_as_diagnostic_snapshot": true,
+    "memory_snapshot_matches_bundle": true
+  },
+  "gpt": {
+    "raw_windows_saved": true,
+    "sgdisk_sha256_verified": true,
+    "sgdisk_backup_bytes": 5632,
+    "unchanged_on_reread": true
+  },
+  "boot": {
+    "boot_a": {
+      "bytes": 100663296,
+      "verified": true,
+      "same_as_c35": false
+    },
+    "init_boot_a": {
+      "bytes": 8388608,
+      "verified": true,
+      "same_as_c35": false
+    },
+    "vendor_boot_a": {
+      "bytes": 100663296,
+      "verified": true,
+      "same_as_c35": false
+    },
+    "boot_b": {
+      "bytes": 100663296,
+      "verified": true,
+      "same_as_c35": true
+    },
+    "init_boot_b": {
+      "bytes": 8388608,
+      "verified": true,
+      "same_as_c35": true
+    },
+    "vendor_boot_b": {
+      "bytes": 100663296,
+      "verified": true,
+      "same_as_c35": true
+    }
+  },
+  "verified_files": 11,
+  "partition_writes_in_ram_session": false,
+  "requested_return_to_bootloader": true
+}

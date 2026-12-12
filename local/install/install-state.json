@@ -1,0 +1,189 @@
+{
+  "serial": "SERIAL",
+  "layout": "android-macos",
+  "manifest_sha256": "06972ea23fef942399661a6f3aa41680254c6b211aa3c92086c2e14fc02b5864",
+  "boot_bytes": 100663296,
+  "verified_boot_sha256": "9d1ee1709e1aa098f05e9960e6303e4fc0d4e90ea1156efd7125bc37577bf719",
+  "table": {
+    "sectors": 124196864,
+    "last": 124196858,
+    "guid": "<redacted-guid>",
+    "parts": [
+      {
+        "number": 1,
+        "first": 6,
+        "last": 7,
+        "name": "ssd",
+        "kind": "2C86E742-745E-4FDD-BFD8-B6A7AC638772",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 2,
+        "first": 8,
+        "last": 16391,
+        "name": "persist",
+        "kind": "6C95E238-E343-4BA8-B489-8681ED22AD0B",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 3,
+        "first": 16392,
+        "last": 16647,
+        "name": "misc",
+        "kind": "82ACC91F-357C-4A68-9C8F-689E1B1A23A1",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 4,
+        "first": 16648,
+        "last": 16775,
+        "name": "keystore",
+        "kind": "DE7D4029-0F5B-41C8-AE7E-F6C023A02B33",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 5,
+        "first": 16776,
+        "last": 16903,
+        "name": "frp",
+        "kind": "91B72D4D-71E0-4CBF-9B8E-236381CFF17A",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 6,
+        "first": 16904,
+        "last": 16919,
+        "name": "vbmeta_system_a",
+        "kind": "1344859D-3A6A-4C14-A316-9E696B3A5400",
+        "guid": "<redacted-guid>",
+        "flags": "1004000000000000"
+      },
+      {
+        "number": 7,
+        "first": 16920,
+        "last": 16935,
+        "name": "vbmeta_system_b",
+        "kind": "FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A",
+        "guid": "<redacted-guid>",
+        "flags": "1000000000000000"
+      },
+      {
+        "number": 8,
+        "first": 16936,
+        "last": 16951,
+        "name": "vbmeta_vendor_a",
+        "kind": "5A33B410-CD1F-4987-A6F3-1E6282A671D1",
+        "guid": "<redacted-guid>",
+        "flags": "0004000000000000"
+      },
+      {
+        "number": 9,
+        "first": 16952,
+        "last": 16967,
+        "name": "vbmeta_vendor_b",
+        "kind": "FE3AB853-5B66-4D4A-BF85-8D90AF1C2C4A",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 10,
+        "first": 16968,
+        "last": 33351,
+        "name": "metadata",
+        "kind": "988A98C9-2910-4123-AAEC-1CF6B1BC28F9",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 11,
+        "first": 33352,
+        "last": 98887,
+        "name": "rawdump",
+        "kind": "66C9B323-F7FC-48B6-BF96-6F32E335A428",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 12,
+        "first": 98888,
+        "last": 107243,
+        "name": "splash_odm",
+        "kind": "0F067530-C185-41B8-AE6E-81FB2C3DD282",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 13,
+        "first": 107244,
+        "last": 369387,
+        "name": "hybridswap",
+        "kind": "19BD2752-DBDE-477E-AB4E-4E5F8246FFC1",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 14,
+        "first": 369388,
+        "last": 3617585,
+        "name": "super",
+        "kind": "89A12DE1-5E41-4CB3-8B4C-B1441EB5DA38",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 15,
+        "first": 3617586,
+        "last": 7811889,
+        "name": "userdata",
+        "kind": "1B81E7E6-F50D-419B-A739-2AEEF8DA3335",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 16,
+        "first": 7813120,
+        "last": 8075263,
+        "name": "macos_esp",
+        "kind": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 17,
+        "first": 8075264,
+        "last": 8077311,
+        "name": "macos_nvram",
+        "kind": "7E0056A9-C6BC-4A77-BDBA-D5535F1C827B",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      },
+      {
+        "number": 18,
+        "first": 8077312,
+        "last": 124196858,
+        "name": "macos",
+        "kind": "7C3457EF-0000-11AA-AA11-00306543ECAC",
+        "guid": "<redacted-guid>",
+        "flags": "0000000000000000"
+      }
+    ]
+  },
+  "completed": [
+    "erase:userdata",
+    "erase:metadata",
+    "flash:macos_esp",
+    "flash:macos_nvram",
+    "flash:macos",
+    "flash-header:macos",
+    "device-files:macos_esp",
+    "verify-boot:boot_a",
+    "flash-boot:boot_a"
+  ],
+  "keep_android_linux": false,
+  "rehook_boot": true
+}

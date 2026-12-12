@@ -1,0 +1,34 @@
+HOST /opt/homebrew/bin/fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST /opt/homebrew/bin/fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST /opt/homebrew/bin/fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST /opt/homebrew/bin/fastboot -s SERIAL boot $WORK/erhai-v0.8.1.8VvJhLRg/artifacts/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.260s]
+Booting                                            OKAY [  0.291s]
+Finished. Total time: 2.581s
+Traceback (most recent call last):
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/install", line 10, in <module>
+    cli()
+    ~~~^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/main.py", line 1197, in cli
+    app.connect()
+    ~~~~~~~~~~~^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/main.py", line 155, in connect
+    self.wait_ram_session(timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/main.py", line 159, in wait_ram_session
+    self.channel = Serial(self.args.port, timeout=timeout, serial=self.args.serial)
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/transport.py", line 131, in __init__
+    paths = [path] if path else installer_ports(serial)
+                                ~~~~~~~~~~~~~~~^^^^^^^^
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/transport.py", line 122, in installer_ports
+    matches = macos_serial_ports(serial)
+  File "$WORK/erhai-v0.8.1.8VvJhLRg/src/tools/installer/transport.py", line 87, in macos_serial_ports
+    raise RuntimeError(f'ioreg: {detail}. {hint}') from None
+RuntimeError: ioreg: ioreg: error: can't obtain child.. Select the installer serial port with --port

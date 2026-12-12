@@ -1,0 +1,25 @@
+{
+  "official_inspect": "REJECTED: Protected partition 6 differs from the supported layout",
+  "diagnostics": {
+    "project_validation": "REJECTED: Protected partition 6 differs from the supported layout",
+    "type_order": "observed-pair-order",
+    "different_type_entries": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "both_gpt_crcs_and_tables_match_report": true,
+    "userdata_bytes": 493892702208,
+    "diagnostic_only": true,
+    "write_authorized": false,
+    "a_boot_images_compared_to_C35": {
+      "boot_a": "content differs",
+      "init_boot_a": "content differs",
+      "vendor_boot_a": "content differs"
+    },
+    "memory_same_as_diagnostic_snapshot": true,
+    "memory_snapshot_matches_bundle": true
+  },
+  "requested_return_to_bootloader": true
+}

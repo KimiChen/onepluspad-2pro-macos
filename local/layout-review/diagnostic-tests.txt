@@ -1,0 +1,21 @@
+test_baseline (test_gpt_evidence.EvidenceTests.test_baseline) ... ok
+test_corruption (test_gpt_evidence.EvidenceTests.test_corruption) ... ok
+test_cross_check (test_gpt_evidence.EvidenceTests.test_cross_check) ... ok
+test_id_and_geometry (test_gpt_evidence.EvidenceTests.test_id_and_geometry) ... ok
+test_image_mismatch (test_gpt_evidence.EvidenceTests.test_image_mismatch) ... ok
+test_memory_difference (test_gpt_evidence.EvidenceTests.test_memory_difference) ... ok
+test_observed_remains_rejected (test_gpt_evidence.EvidenceTests.test_observed_remains_rejected) ... ok
+test_other_order (test_gpt_evidence.EvidenceTests.test_other_order) ... ok
+test_real_header_padding (test_gpt_evidence.EvidenceTests.test_real_header_padding) ... ok
+test_diagnostic_only (test_inspect_evidence.OnlyInspect.test_diagnostic_only) ... ok
+test_identity_gates (test_inspect_evidence.OnlyInspect.test_identity_gates) ... ok
+test_mounts (test_inspect_evidence.OnlyInspect.test_mounts) ... ok
+test_no_boot_collection_on_hidden_differences (test_inspect_evidence.OnlyInspect.test_no_boot_collection_on_hidden_differences) ... ok
+test_observed_pstore (test_inspect_evidence.OnlyInspect.test_observed_pstore) ... ok
+test_readonly_gate (test_inspect_evidence.OnlyInspect.test_readonly_gate) ... ok
+test_recheck (test_inspect_evidence.OnlyInspect.test_recheck) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.058s
+
+OK

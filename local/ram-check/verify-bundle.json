@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "scope": "local files only",
+  "version": "0.8.1",
+  "layout": "macos",
+  "disk_sectors": 124196864,
+  "android_gib": 16,
+  "disk_mib": 453578,
+  "store_bytes": 475625664512,
+  "memory_sha256": "0da92c1d0daa0a8189e7aec4ac0aaef19801f34d391dd3731cda5d6b8944ac72",
+  "manifest_sha256": "1f3a1cfc60c9947be4868468208544d5e3be129e6d57a0929f53c5a24a099d1c",
+  "manifest_pinned": true,
+  "verified_roles": [
+    "disk",
+    "disk_header",
+    "esp",
+    "installer",
+    "payload",
+    "stage0",
+    "uefi_esp",
+    "uni_xnu_efi",
+    "unixnu_toml",
+    "version"
+  ]
+}

@@ -1,0 +1,97 @@
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.263s]
+Booting                                            OKAY [  0.291s]
+Finished. Total time: 2.583s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586      124196858    493892702208  userdata
+SERIAL download /sys/firmware/fdt -> /var/folders/2g/50wg6pj54vs5yp9dvfk8kxm80000gn/T/tmp555ceqmz/live.dtb
+Proposed layout (all Android, Linux and macOS user data will be lost):
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+PLAN installer-device boot-info
+PLAN installer-device sensors
+PLAN download /run/sensors/persist.tar -> $WORK/opd2413-install/work-fresh-20261212/sensors/persist.tar
+PLAN sha256sum /run/sensors/persist.tar
+PLAN make-erhai-sensor-pack.py -> $WORK/opd2413-install/work-fresh-20261212/sensors/erhai-sensors.pack
+PLAN sgdisk --backup=/run/gpt.bin /dev/sda
+PLAN download /run/gpt.bin -> $WORK/opd2413-install/work-fresh-20261212/backup/gpt.bin
+PLAN sha256sum /run/gpt.bin
+PLAN download /dev/disk/by-partlabel/boot_a -> $WORK/opd2413-install/work-fresh-20261212/backup/current/boot_a.img
+PLAN download /dev/disk/by-partlabel/init_boot_a -> $WORK/opd2413-install/work-fresh-20261212/backup/current/init_boot_a.img
+PLAN download /dev/disk/by-partlabel/vendor_boot_a -> $WORK/opd2413-install/work-fresh-20261212/backup/current/vendor_boot_a.img
+PLAN retain current stock triplet -> $WORK/opd2413-install/work-fresh-20261212/backup/android
+PLAN tools/boot-hook.py --android $WORK/opd2413-install/work-fresh-20261212/backup/android/boot_a.img --stage0 stage0.bin --uefi uefi-esp.img -o $WORK/opd2413-install/work-fresh-20261212/boot-target.img
+PLAN sync; reboot-bootloader; fastboot flash boot_a installer.img; fastboot boot installer.img; sha256sum /dev/disk/by-partlabel/boot_a
+PLAN installer-device inspect
+PLAN blockdev --setrw /dev/sda
+PLAN sgdisk --set-alignment=1 --delete=15 --new=15:3617586:7811889 --typecode=15:1B81E7E6-F50D-419B-A739-2AEEF8DA3335 --change-name=15:userdata --partition-guid=15:<redacted-guid> --attributes=15:=:0x0000000000000000 --new=16:7813120:8075263 --typecode=16:C12A7328-F81F-11D2-BA4B-00A0C93EC93B --change-name=16:macos_esp --partition-guid=16:<redacted-guid> --new=17:8075264:8077311 --typecode=17:7E0056A9-C6BC-4A77-BDBA-D5535F1C827B --change-name=17:macos_nvram --partition-guid=17:<redacted-guid> --new=18:8077312:124196858 --typecode=18:7C3457EF-0000-11AA-AA11-00306543ECAC --change-name=18:macos --partition-guid=18:<redacted-guid> /dev/sda
+PLAN sgdisk --verify /dev/sda
+PLAN installer-device inspect
+PLAN sync; reboot-bootloader
+PLAN fastboot -s SERIAL getvar partition-size:userdata
+PLAN fastboot -s SERIAL getvar partition-size:macos_esp
+PLAN fastboot -s SERIAL getvar partition-size:macos_nvram
+PLAN fastboot -s SERIAL getvar partition-size:macos
+PLAN fastboot -s SERIAL erase userdata
+PLAN fastboot -s SERIAL erase metadata
+PLAN fastboot -s SERIAL -S 256M flash macos_esp $WORK/opd2413-install/work-fresh-20261212/esp.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos_nvram $WORK/opd2413-install/work-fresh-20261212/nvram-init.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos/disk.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos/disk-header.sparse
+PLAN fastboot boot installer.img
+PLAN upload $WORK/opd2413-install/work-fresh-20261212/identity/IDENTITY.BIN -> /run/IDENTITY.BIN; sha256sum /run/IDENTITY.BIN
+PLAN upload $WORK/opd2413-install/work-fresh-20261212/sensors/erhai-sensors.pack (when built) -> /run/erhai-sensors.pack; sha256sum /run/erhai-sensors.pack
+PLAN blockdev --setrw /dev/sda; mount -t vfat -o rw /dev/sda16 /run/esp
+PLAN cp /run/IDENTITY.BIN /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW && sync && mv /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW /run/esp/EFI/DARWIN/IDENTITY.BIN && sync; sha256sum /run/esp/EFI/DARWIN/IDENTITY.BIN
+PLAN cp /run/erhai-sensors.pack /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW && sync && mv /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW /run/esp/EFI/DARWIN/erhai-sensors.pack && sync; sha256sum /run/esp/EFI/DARWIN/erhai-sensors.pack
+PLAN umount /run/esp; sync; reboot-bootloader
+PLAN fastboot -s SERIAL boot $WORK/opd2413-install/work-fresh-20261212/boot-target.img (verify default system boot clears PMIC SDAM2 guard counters before flashing boot_a)
+PLAN fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/work-fresh-20261212/boot-target.img; fastboot boot installer.img; sha256sum /dev/disk/by-partlabel/boot_a
+Read-only plan. Add --erase-android to execute this destructive installation.
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+Returned to fastboot without issuing storage write commands.
