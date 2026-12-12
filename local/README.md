@@ -42,7 +42,7 @@
 ## 待办
 
 - 平板上 erhai 账号还是默认密码，屏幕共享也开着。
-- #210 的修法：给 `ProfileLevel` 补上可选值列表，并让 HEVC 编码器支持按 `ProfileLevel` 选择。代码要改在外层 fork 里。
+- #210 的修法：给 `ProfileLevel` 补上可选值列表，并让 HEVC 编码器支持按 `ProfileLevel` 选择。硬件做不了 4:4:4，所以只能改能力声明或降级，详见 `video-encode/hevc-conclusions.md`。代码从 `main` 切新分支改。
 - #211 的修法：`pump()` 改用不打日志的故障检查。
 - UU 远程的低延迟码率控制为什么建不起会话（报 -12902），还没查清。
 
