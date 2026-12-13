@@ -5,7 +5,7 @@
 - **设备**：OnePlus Pad 2 Pro（OPD2413），16 GB / 512 GB，国行
 - **ColorOS**：`OPD2413_16.0.10.600`（C.35）
 - **项目版本**：onepluspad-2pro-macos v0.9.1（`aa23e88`），2026-12-13 从 v0.8.1（`38402cfe6c13`）只重装 macOS 升级；布局 android-macos（Android userdata 16 GiB）
-- **平板 macOS 的局域网地址**：`10.0.22.120`，SSH 用户 `erhai`，用密钥登录（密钥位置不记录）。升级到 0.9.1 后 Wi‑Fi 和 SSH 公钥被清空，要重新设置，地址也可能变
+- **平板 macOS 的局域网地址**：`10.0.22.120`，SSH 用户 `erhai`，用密钥登录（密钥位置不记录）。重装 macOS 会清空 Wi‑Fi、SSH 公钥等设置，地址也可能变，恢复方法见 `tablet-setup/`
 - **安装主机**：Apple M4 Mac
 - **构建主机**：x86_64 Linux + Docker + KVM，文件里写作 `BUILD_HOST`
 
@@ -21,6 +21,7 @@
 | `macos-diagnostics/` | 装好后第一次开机的 macOS 报错检查 | 没有 panic；主要问题是视频编码刷日志、coreaudiod workgroup 报错、xprotectd/mobileactivationd 反复退出 |
 | `video-encode/` | UU 远程和屏幕共享的对照实验、#210/#211 的草稿、SM8750 HEVC 4:4:4 硬件能力调查；`tools/` 里是 VideoToolbox 能力探测程序和测量脚本，`data/` 里是屏幕共享 15 分钟的监控记录 | 已提交 [#210](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/210)、[#211](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/211)。这块 VPU 不能硬件编码 HEVC 4:4:4 |
 | `upgrade-0.9.1/` | 2026-12-13 从 0.8.1 升到 0.9.1：构建主机上的两阶段构建脚本和日志、只重装 macOS 的预览和执行日志、安装包清单 | 升级成功并已进桌面；Android 和分区表不变，本机身份保留。构建主机要按「UID 57631 编译、root 打系统卷」分两阶段跑，空间只够勉强绕过预检 |
+| `tablet-setup/` | 重装 macOS 后恢复平板设置的脚本：SSH 密钥（文件只在本机 `~/.ssh/tablet-erhai/`，不提交）、免密 sudo、关闭屏幕共享高性能模式、接电源不休眠 | 2026-12-13 已在 0.9.1 上恢复这几项 |
 
 ## 脱敏
 
@@ -42,7 +43,7 @@
 
 ## 待办
 
-- 升级到 0.9.1 后，平板上 erhai 账号回到默认密码，Wi‑Fi、远程登录、屏幕共享、UU 远程都要重新设置。
+- 升级到 0.9.1 后，平板上 erhai 账号回到默认密码，确认已用 `passwd` 改掉。SSH、免密 sudo、屏幕共享和睡眠设置已恢复（见 `tablet-setup/`）。
 - #210 的修法：给 `ProfileLevel` 补上可选值列表，并让 HEVC 编码器支持按 `ProfileLevel` 选择。硬件做不了 4:4:4，所以只能改能力声明或降级，详见 `video-encode/hevc-conclusions.md`。代码从 `main` 切新分支改。
 - #211 已在上游 0.9.1 修复（#209 也已关闭）。可以用 `video-encode/tools/measure.sh` 在 UU 推流时复测一下。
 - UU 远程的低延迟码率控制为什么建不起会话（报 -12902），还没查清。
