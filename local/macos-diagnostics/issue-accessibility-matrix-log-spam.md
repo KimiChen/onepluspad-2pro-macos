@@ -1,3 +1,8 @@
+> **不再单独提 issue（2026-12-14）**：上游 [PR #251](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/251) 已在修同一个问题，根因和改法与本文一致；写这条说明时它还没有合并。
+> 本文的 0.8.1 / 0.9.1 对比数据已作为[留言](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/251#issuecomment-7677207507)发到该 PR。
+> 下文“还没有确认的三点”里的后两点，PR 作者根据反汇编给出了答案：日志来自这个调用失败，传来的是单位矩阵。我们没有复核，也没有实测该 PR。
+> 待办：包含该修复的版本装到平板后，再查一次这条日志是否消失。
+
 <!--
 建议标题：[Bug] v0.9.1 亮屏时 WindowServer 每秒约 120 条 `IOMFB was not able to set accessibility matrix.`：未接管 PCC 时 swap_set_color_matrix 一律返回 Unsupported
 模板：问题报告 / Bug Report
