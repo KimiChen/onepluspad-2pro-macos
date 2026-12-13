@@ -1,0 +1,63 @@
+{
+  "format": 2,
+  "layout": "android-macos",
+  "version": "0.9.1",
+  "disk_bytes": 475611004928,
+  "root_code_sha256": "c1b493927e518956e579504fd82f5a30477d2711c6fe9f893722f25d7cb88934",
+  "root_inputs_sha256": "80b697d562891711f51971dff3d7c63c04d189d19bc581e2663f588dd9f6f5e0",
+  "memory_sha256": "0da92c1d0daa0a8189e7aec4ac0aaef19801f34d391dd3731cda5d6b8944ac72",
+  "project_sha256": "2be02065b402fbb1634ca4aafcea64c43cd23fe02a336adc21e1619124f0074f",
+  "store_bytes": 475625664512,
+  "files": {
+    "payload": {
+      "name": "BOOT.BIN",
+      "bytes": 165341260,
+      "sha256": "5a9c9e25eaba6f859aafcec14d5beb784ee267779a9dc0fee6706a9713f924ee"
+    },
+    "installer": {
+      "name": "installer.img",
+      "bytes": 100663296,
+      "sha256": "76d5f5992906b21e658668e023e19567104209025dc0ed4a320715db8b2c39f4"
+    },
+    "stage0": {
+      "name": "stage0.bin",
+      "bytes": 13816,
+      "sha256": "ba96291d3382fdc969b7e47d30156e10ae50ffe13a6fb0aac2ede9f9a6723c70"
+    },
+    "uefi_esp": {
+      "name": "uefi-esp.img",
+      "bytes": 3076096,
+      "sha256": "232e1ead2014d57480854d298498431f3b506baff8c18ed18634076e9e2e8e25"
+    },
+    "uni_xnu_efi": {
+      "name": "UniXNU.efi",
+      "bytes": 197632,
+      "sha256": "1da9f0f9e8ffc10651833d3ca112cbef88202cc40e8cc61e03bef1b26b302f93"
+    },
+    "unixnu_toml": {
+      "name": "unixnu.toml",
+      "bytes": 611,
+      "sha256": "d91d7f9693a35b63071d0997e44259599cc7dd02fa2c6789c2d24885157bef0b"
+    },
+    "disk": {
+      "name": "disk.sparse",
+      "bytes": 22500559984,
+      "sha256": "d32a469125471a11598be0f9320c374bc42e3473e11cd5e372314ed85eb97523"
+    },
+    "disk_header": {
+      "name": "disk-header.sparse",
+      "bytes": 4148,
+      "sha256": "cd0cbc1120fb7d770c5b9950617d2e443eacfd8ec7b329f2b33ec2821635e7e0"
+    },
+    "version": {
+      "name": "VERSION",
+      "bytes": 398,
+      "sha256": "64be20541e190074cf0e367f1a09ab7d9cc873d5580e3c246beb4a3ec1fbe9f9"
+    },
+    "esp": {
+      "name": "esp.fat",
+      "bytes": 1073741824,
+      "sha256": "a9682773116c2dfb1c63e3f973d3a72d52a86ce920b88b2c1a4f59e729a54bf5"
+    }
+  }
+}

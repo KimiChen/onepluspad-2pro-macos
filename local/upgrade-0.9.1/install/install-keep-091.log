@@ -1,0 +1,550 @@
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.9.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.259s]
+Booting                                            OKAY [  0.289s]
+Finished. Total time: 2.573s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL download /sys/firmware/fdt -> $TMPDIR/tmpjhyj_tw3/live.dtb
+Proposed layout (Android and Linux are kept; macOS user data will be lost):
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL mkdir -p /run/esp; mount -t vfat -o ro /dev/sda16 /run/esp
+SERIAL if [ -f /run/esp/EFI/DARWIN/IDENTITY.BIN ]; then echo present; fi
+SERIAL sha256sum /run/esp/EFI/DARWIN/IDENTITY.BIN
+SERIAL download /run/esp/EFI/DARWIN/IDENTITY.BIN -> $WORK/opd2413-install/work-keep-091/kept/IDENTITY.BIN.prev
+SERIAL if [ -f /run/esp/EFI/UniXNU/unixnu.toml ]; then echo present; fi
+SERIAL sha256sum /run/esp/EFI/UniXNU/unixnu.toml
+SERIAL download /run/esp/EFI/UniXNU/unixnu.toml -> $WORK/opd2413-install/work-keep-091/kept/unixnu.toml
+SERIAL if grep -q " /run/esp " /proc/mounts; then umount /run/esp; fi
+PLAN keep the identity on the ESP and the user's EFI/UniXNU/unixnu.toml; write them back after flashing macos_esp
+PLAN installer-device boot-info
+PLAN installer-device sensors
+PLAN download /run/sensors/persist.tar -> $WORK/opd2413-install/work-keep-091/sensors/persist.tar
+PLAN sha256sum /run/sensors/persist.tar
+PLAN make-erhai-sensor-pack.py -> $WORK/opd2413-install/work-keep-091/sensors/erhai-sensors.pack
+PLAN sgdisk --backup=/run/gpt.bin /dev/sda
+PLAN download /run/gpt.bin -> $WORK/opd2413-install/work-keep-091/backup/gpt.bin
+PLAN sha256sum /run/gpt.bin
+PLAN download /dev/disk/by-partlabel/boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/boot_a.img
+PLAN download /dev/disk/by-partlabel/init_boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/init_boot_a.img
+PLAN download /dev/disk/by-partlabel/vendor_boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/vendor_boot_a.img
+PLAN copy original host Android triplet -> $WORK/opd2413-install/work-keep-091/backup/android
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: tools/boot-hook.py --android $WORK/opd2413-install/work-keep-091/backup/android/boot_a.img --stage0 stage0.bin --uefi uefi-esp.img -o $WORK/opd2413-install/work-keep-091/boot-target.img
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: sync; reboot-bootloader; fastboot flash boot_a installer.img; fastboot boot installer.img; sha256sum /dev/disk/by-partlabel/boot_a
+PLAN installer-device inspect
+PLAN GPT unchanged
+PLAN installer-device inspect
+PLAN sync; reboot-bootloader
+PLAN fastboot -s SERIAL getvar partition-size:userdata
+PLAN fastboot -s SERIAL getvar partition-size:macos_esp
+PLAN fastboot -s SERIAL getvar partition-size:macos_nvram
+PLAN fastboot -s SERIAL getvar partition-size:macos
+PLAN fastboot -s SERIAL -S 256M flash macos_esp $WORK/opd2413-install/work-keep-091/esp.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos_nvram $WORK/opd2413-install/work-keep-091/nvram-init.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos-0.9.1/disk.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos-0.9.1/disk-header.sparse
+PLAN fastboot boot installer.img
+PLAN upload $WORK/opd2413-install/work-keep-091/identity/IDENTITY.BIN -> /run/IDENTITY.BIN; sha256sum /run/IDENTITY.BIN
+PLAN upload $WORK/opd2413-install/work-keep-091/sensors/erhai-sensors.pack (when built) -> /run/erhai-sensors.pack; sha256sum /run/erhai-sensors.pack
+PLAN blockdev --setrw /dev/sda; mount -t vfat -o rw /dev/sda16 /run/esp
+PLAN cp /run/IDENTITY.BIN /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW && sync && mv /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW /run/esp/EFI/DARWIN/IDENTITY.BIN && sync; sha256sum /run/esp/EFI/DARWIN/IDENTITY.BIN
+PLAN cp /run/erhai-sensors.pack /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW && sync && mv /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW /run/esp/EFI/DARWIN/erhai-sensors.pack && sync; sha256sum /run/esp/EFI/DARWIN/erhai-sensors.pack
+PLAN umount /run/esp; sync; reboot-bootloader
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: fastboot -s SERIAL boot $WORK/opd2413-install/work-keep-091/boot-target.img (verify default system boot clears PMIC SDAM2 guard counters before flashing boot_a)
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/work-keep-091/boot-target.img; fastboot boot installer.img; sha256sum /dev/disk/by-partlabel/boot_a
+SERIAL installer-device boot-info
+SERIAL installer-device sensors
+SERIAL download /run/sensors/persist.tar -> $WORK/opd2413-install/work-keep-091/sensors/persist.tar
+SERIAL sha256sum /run/sensors/persist.tar
+Sensor pack: 506 files, 686037 bytes
+SERIAL sgdisk --backup=/run/gpt.bin /dev/sda
+SERIAL download /run/gpt.bin -> $WORK/opd2413-install/work-keep-091/backup/gpt.bin
+SERIAL sha256sum /run/gpt.bin
+SERIAL download /dev/disk/by-partlabel/boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/boot_a.img
+SERIAL download /dev/disk/by-partlabel/init_boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/init_boot_a.img
+SERIAL download /dev/disk/by-partlabel/vendor_boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/vendor_boot_a.img
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar partition-size:boot_a
+partition-size:boot_a:  0x6000000
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/bundle-android-macos-0.9.1/installer.img
+Sending 'boot_a' (98304 KB)                        OKAY [  2.312s]
+Writing 'boot_a'                                   OKAY [  0.076s]
+Finished. Total time: 2.429s
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.9.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.265s]
+Booting                                            OKAY [  0.290s]
+Finished. Total time: 2.569s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL sha256sum /dev/disk/by-partlabel/boot_a
+SERIAL installer-device inspect
+SERIAL installer-device inspect
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar partition-size:userdata
+partition-size:userdata:  0x400000000
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar partition-size:macos_esp
+partition-size:macos_esp:  0x40000000
+Finished. Total time: 0.009s
+HOST fastboot -s SERIAL getvar partition-size:macos_nvram
+partition-size:macos_nvram:  0x800000
+Finished. Total time: 0.009s
+HOST fastboot -s SERIAL getvar partition-size:macos
+partition-size:macos:  0x6EBD7FB000
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL -S 256M flash macos_esp $WORK/opd2413-install/work-keep-091/esp.sparse
+Warning: skip copying macos_esp image avb footer due to sparse image.
+Sending 'macos_esp' (167939 KB)                    OKAY [  3.958s]
+Writing 'macos_esp'                                OKAY [  0.004s]
+Finished. Total time: 4.000s
+HOST fastboot -s SERIAL -S 256M flash macos_nvram $WORK/opd2413-install/work-keep-091/nvram-init.sparse
+Sending 'macos_nvram' (0 KB)                       OKAY [  2.929s]
+Writing 'macos_nvram'                              OKAY [ 29.364s]
+Finished. Total time: 34.311s
+HOST fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos-0.9.1/disk.sparse
+Warning: skip copying macos image avb footer due to sparse image.
+Sending sparse 'macos' 1/85 (261212 KB)            OKAY [  6.236s]
+Writing 'macos'                                    OKAY [  0.022s]
+Sending sparse 'macos' 2/85 (259789 KB)            OKAY [  6.236s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 3/85 (258829 KB)            OKAY [  6.146s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 4/85 (261869 KB)            OKAY [  6.226s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 5/85 (259918 KB)            OKAY [  6.210s]
+Writing 'macos'                                    OKAY [  0.008s]
+Sending sparse 'macos' 6/85 (261948 KB)            OKAY [  6.242s]
+Writing 'macos'                                    OKAY [  0.020s]
+Sending sparse 'macos' 7/85 (260440 KB)            OKAY [  6.226s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 8/85 (261401 KB)            OKAY [  6.242s]
+Writing 'macos'                                    OKAY [  0.029s]
+Sending sparse 'macos' 9/85 (261719 KB)            OKAY [  6.211s]
+Writing 'macos'                                    OKAY [  0.008s]
+Sending sparse 'macos' 10/85 (260889 KB)           OKAY [  6.226s]
+Writing 'macos'                                    OKAY [  0.002s]
+Sending sparse 'macos' 11/85 (260337 KB)           OKAY [  6.205s]
+Writing 'macos'                                    OKAY [  0.006s]
+Sending sparse 'macos' 12/85 (260980 KB)           OKAY [  6.223s]
+Writing 'macos'                                    OKAY [  0.018s]
+Sending sparse 'macos' 13/85 (261905 KB)           OKAY [  6.242s]
+Writing 'macos'                                    OKAY [  0.009s]
+Sending sparse 'macos' 14/85 (260772 KB)           OKAY [  6.206s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 15/85 (258237 KB)           OKAY [  6.141s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 16/85 (261941 KB)           OKAY [  6.268s]
+Writing 'macos'                                    OKAY [  0.002s]
+Sending sparse 'macos' 17/85 (258048 KB)           OKAY [  6.181s]
+Writing 'macos'                                    OKAY [  0.007s]
+Sending sparse 'macos' 18/85 (258048 KB)           OKAY [  6.151s]
+Writing 'macos'                                    OKAY [  0.039s]
+Sending sparse 'macos' 19/85 (261120 KB)           OKAY [  6.217s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 20/85 (258048 KB)           OKAY [  6.199s]
+Writing 'macos'                                    OKAY [  0.001s]
+Sending sparse 'macos' 21/85 (258048 KB)           OKAY [  6.146s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 22/85 (258340 KB)           OKAY [  6.144s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 23/85 (260912 KB)           OKAY [  6.216s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 24/85 (258348 KB)           OKAY [  6.180s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 25/85 (258157 KB)           OKAY [  6.140s]
+Writing 'macos'                                    OKAY [  0.041s]
+Sending sparse 'macos' 26/85 (261068 KB)           OKAY [  6.230s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 27/85 (258048 KB)           OKAY [  6.157s]
+Writing 'macos'                                    OKAY [  0.002s]
+Sending sparse 'macos' 28/85 (258048 KB)           OKAY [  6.157s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 29/85 (258048 KB)           OKAY [  6.149s]
+Writing 'macos'                                    OKAY [  0.021s]
+Sending sparse 'macos' 30/85 (261681 KB)           OKAY [  6.265s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 31/85 (259116 KB)           OKAY [  6.203s]
+Writing 'macos'                                    OKAY [  0.006s]
+Sending sparse 'macos' 32/85 (260413 KB)           OKAY [  6.316s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 33/85 (259080 KB)           OKAY [  6.160s]
+Writing 'macos'                                    OKAY [  0.011s]
+Sending sparse 'macos' 34/85 (261184 KB)           OKAY [  6.185s]
+Writing 'macos'                                    OKAY [  0.006s]
+Sending sparse 'macos' 35/85 (258048 KB)           OKAY [  6.123s]
+Writing 'macos'                                    OKAY [  0.006s]
+Sending sparse 'macos' 36/85 (261328 KB)           OKAY [  6.198s]
+Writing 'macos'                                    OKAY [  0.032s]
+Sending sparse 'macos' 37/85 (258949 KB)           OKAY [  6.180s]
+Writing 'macos'                                    OKAY [  0.009s]
+Sending sparse 'macos' 38/85 (261196 KB)           OKAY [  6.181s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 39/85 (258048 KB)           OKAY [  6.119s]
+Writing 'macos'                                    OKAY [  0.002s]
+Sending sparse 'macos' 40/85 (258048 KB)           OKAY [  6.134s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 41/85 (258048 KB)           OKAY [  6.134s]
+Writing 'macos'                                    OKAY [  0.006s]
+Sending sparse 'macos' 42/85 (259337 KB)           OKAY [  6.184s]
+Writing 'macos'                                    OKAY [  0.007s]
+Sending sparse 'macos' 43/85 (261699 KB)           OKAY [  6.237s]
+Writing 'macos'                                    OKAY [  0.002s]
+Sending sparse 'macos' 44/85 (258429 KB)           OKAY [  6.133s]
+Writing 'macos'                                    OKAY [  0.007s]
+Sending sparse 'macos' 45/85 (259248 KB)           OKAY [  6.169s]
+Writing 'macos'                                    OKAY [  0.002s]
+Sending sparse 'macos' 46/85 (259501 KB)           OKAY [  6.140s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 47/85 (259280 KB)           OKAY [  6.167s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 48/85 (259800 KB)           OKAY [  6.156s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 49/85 (259736 KB)           OKAY [  6.246s]
+Writing 'macos'                                    OKAY [  0.006s]
+Sending sparse 'macos' 50/85 (261956 KB)           OKAY [  6.240s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 51/85 (260048 KB)           OKAY [  6.193s]
+Writing 'macos'                                    OKAY [  0.007s]
+Sending sparse 'macos' 52/85 (258048 KB)           OKAY [  6.161s]
+Writing 'macos'                                    OKAY [  0.030s]
+Sending sparse 'macos' 53/85 (259876 KB)           OKAY [  6.180s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 54/85 (259888 KB)           OKAY [  6.170s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 55/85 (260081 KB)           OKAY [  6.170s]
+Writing 'macos'                                    OKAY [  0.009s]
+Sending sparse 'macos' 56/85 (258421 KB)           OKAY [  6.165s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 57/85 (259813 KB)           OKAY [  6.172s]
+Writing 'macos'                                    OKAY [  0.009s]
+Sending sparse 'macos' 58/85 (259941 KB)           OKAY [  6.149s]
+Writing 'macos'                                    OKAY [  0.001s]
+Sending sparse 'macos' 59/85 (259957 KB)           OKAY [  6.158s]
+Writing 'macos'                                    OKAY [  0.009s]
+Sending sparse 'macos' 60/85 (258957 KB)           OKAY [  6.151s]
+Writing 'macos'                                    OKAY [  0.000s]
+Sending sparse 'macos' 61/85 (259430 KB)           OKAY [  6.220s]
+Writing 'macos'                                    OKAY [  0.010s]
+Sending sparse 'macos' 62/85 (260397 KB)           OKAY [  6.163s]
+Writing 'macos'                                    OKAY [  0.007s]
+Sending sparse 'macos' 63/85 (259653 KB)           OKAY [  6.160s]
+Writing 'macos'                                    OKAY [  0.031s]
+Sending sparse 'macos' 64/85 (261945 KB)           OKAY [  6.690s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 65/85 (259233 KB)           OKAY [  6.161s]
+Writing 'macos'                                    OKAY [  0.040s]
+Sending sparse 'macos' 66/85 (260461 KB)           OKAY [  6.174s]
+Writing 'macos'                                    OKAY [  0.006s]
+Sending sparse 'macos' 67/85 (259976 KB)           OKAY [  6.155s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 68/85 (260205 KB)           OKAY [  6.204s]
+Writing 'macos'                                    OKAY [  0.026s]
+Sending sparse 'macos' 69/85 (259429 KB)           OKAY [  6.142s]
+Writing 'macos'                                    OKAY [  0.007s]
+Sending sparse 'macos' 70/85 (261202 KB)           OKAY [  6.226s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 71/85 (258537 KB)           OKAY [  6.149s]
+Writing 'macos'                                    OKAY [  0.001s]
+Sending sparse 'macos' 72/85 (261509 KB)           OKAY [  6.215s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 73/85 (258161 KB)           OKAY [  6.168s]
+Writing 'macos'                                    OKAY [  0.002s]
+Sending sparse 'macos' 74/85 (261728 KB)           OKAY [  6.385s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 75/85 (259908 KB)           OKAY [  6.146s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 76/85 (261596 KB)           OKAY [  6.215s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 77/85 (258048 KB)           OKAY [  6.140s]
+Writing 'macos'                                    OKAY [  0.050s]
+Sending sparse 'macos' 78/85 (258048 KB)           OKAY [  6.197s]
+Writing 'macos'                                    OKAY [  0.005s]
+Sending sparse 'macos' 79/85 (258048 KB)           OKAY [  6.118s]
+Writing 'macos'                                    OKAY [  0.003s]
+Sending sparse 'macos' 80/85 (258048 KB)           OKAY [  6.122s]
+Writing 'macos'                                    OKAY [  0.008s]
+Sending sparse 'macos' 81/85 (261932 KB)           OKAY [  6.297s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 82/85 (261657 KB)           OKAY [  6.213s]
+Writing 'macos'                                    OKAY [  0.007s]
+Sending sparse 'macos' 83/85 (259821 KB)           OKAY [  6.167s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 84/85 (261654 KB)           OKAY [  6.262s]
+Writing 'macos'                                    OKAY [  0.004s]
+Sending sparse 'macos' 85/85 (146912 KB)           OKAY [  3.625s]
+Writing 'macos'                                    OKAY [  0.003s]
+Finished. Total time: 525.889s
+HOST fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos-0.9.1/disk-header.sparse
+Warning: skip copying macos image avb footer due to sparse image.
+Sending 'macos' (4 KB)                             OKAY [  0.001s]
+Writing 'macos'                                    OKAY [  0.001s]
+Finished. Total time: 0.034s
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.9.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.267s]
+Booting                                            OKAY [  0.290s]
+Finished. Total time: 2.597s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL upload $WORK/opd2413-install/work-keep-091/identity/IDENTITY.BIN -> /run/IDENTITY.BIN (64 bytes)
+SERIAL upload 100% (64 of 64 bytes)
+SERIAL sha256sum /run/IDENTITY.BIN
+SERIAL upload $WORK/opd2413-install/work-keep-091/sensors/erhai-sensors.pack -> /run/erhai-sensors.pack (686037 bytes)
+SERIAL upload 100% (686037 of 686037 bytes)
+SERIAL sha256sum /run/erhai-sensors.pack
+SERIAL upload $WORK/opd2413-install/work-keep-091/kept/unixnu.toml -> /run/unixnu.toml (611 bytes)
+SERIAL upload 100% (611 of 611 bytes)
+SERIAL sha256sum /run/unixnu.toml
+SERIAL blockdev --setrw /dev/sda
+SERIAL mkdir -p /run/esp; mount -t vfat -o rw /dev/sda16 /run/esp
+SERIAL mkdir -p /run/esp/EFI/DARWIN && cp /run/IDENTITY.BIN /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW && sync && mv /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW /run/esp/EFI/DARWIN/IDENTITY.BIN && sync
+SERIAL sha256sum /run/esp/EFI/DARWIN/IDENTITY.BIN
+SERIAL mkdir -p /run/esp/EFI/DARWIN && cp /run/erhai-sensors.pack /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW && sync && mv /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW /run/esp/EFI/DARWIN/erhai-sensors.pack && sync
+SERIAL sha256sum /run/esp/EFI/DARWIN/erhai-sensors.pack
+SERIAL mkdir -p /run/esp/EFI/UniXNU && cp /run/unixnu.toml /run/esp/EFI/UniXNU/unixnu.toml.NEW && sync && mv /run/esp/EFI/UniXNU/unixnu.toml.NEW /run/esp/EFI/UniXNU/unixnu.toml && sync
+SERIAL sha256sum /run/esp/EFI/UniXNU/unixnu.toml
+SERIAL if grep -q " /run/esp " /proc/mounts; then umount /run/esp; fi
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.9.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.258s]
+Booting                                            OKAY [  0.289s]
+Finished. Total time: 2.564s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL upload $WORK/opd2413-install/work-keep-091/unixnu-trial.toml -> /run/unixnu.toml (642 bytes)
+SERIAL upload 100% (642 of 642 bytes)
+SERIAL sha256sum /run/unixnu.toml
+SERIAL blockdev --setrw /dev/sda
+SERIAL mkdir -p /run/esp; mount -t vfat -o rw /dev/sda16 /run/esp
+SERIAL mkdir -p /run/esp/EFI/UniXNU && cp /run/unixnu.toml /run/esp/EFI/UniXNU/unixnu.toml.NEW && sync && mv /run/esp/EFI/UniXNU/unixnu.toml.NEW /run/esp/EFI/UniXNU/unixnu.toml && sync
+SERIAL sha256sum /run/esp/EFI/UniXNU/unixnu.toml
+SERIAL if grep -q " /run/esp " /proc/mounts; then umount /run/esp; fi
+SERIAL installer-device clear-boot-state
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/work-keep-091/boot-target.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.265s]
+Booting                                            OKAY [  0.350s]
+Finished. Total time: 2.629s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL installer-device check-default-boot
+SERIAL upload $WORK/opd2413-install/work-keep-091/kept/unixnu.toml -> /run/unixnu.toml (611 bytes)
+SERIAL upload 100% (611 of 611 bytes)
+SERIAL sha256sum /run/unixnu.toml
+SERIAL blockdev --setrw /dev/sda
+SERIAL mkdir -p /run/esp; mount -t vfat -o rw /dev/sda16 /run/esp
+SERIAL mkdir -p /run/esp/EFI/UniXNU && cp /run/unixnu.toml /run/esp/EFI/UniXNU/unixnu.toml.NEW && sync && mv /run/esp/EFI/UniXNU/unixnu.toml.NEW /run/esp/EFI/UniXNU/unixnu.toml && sync
+SERIAL sha256sum /run/esp/EFI/UniXNU/unixnu.toml
+SERIAL if grep -q " /run/esp " /proc/mounts; then umount /run/esp; fi
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/work-keep-091/boot-target.img
+Sending 'boot_a' (98304 KB)                        OKAY [  2.266s]
+Writing 'boot_a'                                   OKAY [  0.047s]
+Finished. Total time: 2.354s
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.9.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.264s]
+Booting                                            OKAY [  0.289s]
+Finished. Total time: 2.595s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL sha256sum /dev/disk/by-partlabel/boot_a
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+Installation written and boot_a verified by temporary boot + full readback. Keep the host backup.
+HOST fastboot -s SERIAL reboot
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+exit 0

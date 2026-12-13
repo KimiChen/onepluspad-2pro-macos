@@ -1,0 +1,35 @@
+{
+  "serial": "SERIAL",
+  "disk_guid": "<redacted-guid>",
+  "table_sha256": "73aadbf35e0fc0c26ee87ebd86f937458bef0df65fc7c45d89fb495384404b59",
+  "gpt_sha256": "c9e707f7db78da3a25ac66a18a106b38331a4505b80dcb4ef673da5e4739cecc",
+  "current": {
+    "boot_a": {
+      "bytes": 100663296,
+      "sha256": "9d1ee1709e1aa098f05e9960e6303e4fc0d4e90ea1156efd7125bc37577bf719"
+    },
+    "init_boot_a": {
+      "bytes": 8388608,
+      "sha256": "1b105412edbac6c0569c2cbba277afa9f4dd183e1b1611784cb0f36bd4023b05"
+    },
+    "vendor_boot_a": {
+      "bytes": 100663296,
+      "sha256": "9ee7f46352584216dabe782205d818afaa6d5bd5612c3f02054677cd25abcd28"
+    }
+  },
+  "android": {
+    "boot_a": {
+      "bytes": 100663296,
+      "sha256": "ccbe7c52dd24eae48c6a6bd740e4f879f54745f5f6275420c1cfda28f8c52fc9"
+    },
+    "init_boot_a": {
+      "bytes": 8388608,
+      "sha256": "1b105412edbac6c0569c2cbba277afa9f4dd183e1b1611784cb0f36bd4023b05"
+    },
+    "vendor_boot_a": {
+      "bytes": 100663296,
+      "sha256": "9ee7f46352584216dabe782205d818afaa6d5bd5612c3f02054677cd25abcd28"
+    }
+  },
+  "android_source": "host-archive"
+}

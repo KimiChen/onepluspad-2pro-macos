@@ -1,0 +1,105 @@
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.9.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.262s]
+Booting                                            OKAY [  0.289s]
+Finished. Total time: 2.581s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL download /sys/firmware/fdt -> $TMPDIR/tmpgjdoua4g/live.dtb
+Proposed layout (Android and Linux are kept; macOS user data will be lost):
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL mkdir -p /run/esp; mount -t vfat -o ro /dev/sda16 /run/esp
+SERIAL if [ -f /run/esp/EFI/DARWIN/IDENTITY.BIN ]; then echo present; fi
+SERIAL sha256sum /run/esp/EFI/DARWIN/IDENTITY.BIN
+SERIAL download /run/esp/EFI/DARWIN/IDENTITY.BIN -> $TMPDIR/tmp6i_c6urv/IDENTITY.BIN.prev
+SERIAL if [ -f /run/esp/EFI/UniXNU/unixnu.toml ]; then echo present; fi
+SERIAL sha256sum /run/esp/EFI/UniXNU/unixnu.toml
+SERIAL download /run/esp/EFI/UniXNU/unixnu.toml -> $TMPDIR/tmp6i_c6urv/unixnu.toml
+SERIAL if grep -q " /run/esp " /proc/mounts; then umount /run/esp; fi
+PLAN keep the identity on the ESP and the user's EFI/UniXNU/unixnu.toml; write them back after flashing macos_esp
+PLAN installer-device boot-info
+PLAN installer-device sensors
+PLAN download /run/sensors/persist.tar -> $WORK/opd2413-install/work-keep-091/sensors/persist.tar
+PLAN sha256sum /run/sensors/persist.tar
+PLAN make-erhai-sensor-pack.py -> $WORK/opd2413-install/work-keep-091/sensors/erhai-sensors.pack
+PLAN sgdisk --backup=/run/gpt.bin /dev/sda
+PLAN download /run/gpt.bin -> $WORK/opd2413-install/work-keep-091/backup/gpt.bin
+PLAN sha256sum /run/gpt.bin
+PLAN download /dev/disk/by-partlabel/boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/boot_a.img
+PLAN download /dev/disk/by-partlabel/init_boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/init_boot_a.img
+PLAN download /dev/disk/by-partlabel/vendor_boot_a -> $WORK/opd2413-install/work-keep-091/backup/current/vendor_boot_a.img
+PLAN copy original host Android triplet -> $WORK/opd2413-install/work-keep-091/backup/android
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: tools/boot-hook.py --android $WORK/opd2413-install/work-keep-091/backup/android/boot_a.img --stage0 stage0.bin --uefi uefi-esp.img -o $WORK/opd2413-install/work-keep-091/boot-target.img
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: sync; reboot-bootloader; fastboot flash boot_a installer.img; fastboot boot installer.img; sha256sum /dev/disk/by-partlabel/boot_a
+PLAN installer-device inspect
+PLAN GPT unchanged
+PLAN installer-device inspect
+PLAN sync; reboot-bootloader
+PLAN fastboot -s SERIAL getvar partition-size:userdata
+PLAN fastboot -s SERIAL getvar partition-size:macos_esp
+PLAN fastboot -s SERIAL getvar partition-size:macos_nvram
+PLAN fastboot -s SERIAL getvar partition-size:macos
+PLAN fastboot -s SERIAL -S 256M flash macos_esp $WORK/opd2413-install/work-keep-091/esp.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos_nvram $WORK/opd2413-install/work-keep-091/nvram-init.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos-0.9.1/disk.sparse
+PLAN fastboot -s SERIAL -S 256M flash macos $WORK/opd2413-install/bundle-android-macos-0.9.1/disk-header.sparse
+PLAN fastboot boot installer.img
+PLAN upload $WORK/opd2413-install/work-keep-091/identity/IDENTITY.BIN -> /run/IDENTITY.BIN; sha256sum /run/IDENTITY.BIN
+PLAN upload $WORK/opd2413-install/work-keep-091/sensors/erhai-sensors.pack (when built) -> /run/erhai-sensors.pack; sha256sum /run/erhai-sensors.pack
+PLAN blockdev --setrw /dev/sda; mount -t vfat -o rw /dev/sda16 /run/esp
+PLAN cp /run/IDENTITY.BIN /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW && sync && mv /run/esp/EFI/DARWIN/IDENTITY.BIN.NEW /run/esp/EFI/DARWIN/IDENTITY.BIN && sync; sha256sum /run/esp/EFI/DARWIN/IDENTITY.BIN
+PLAN cp /run/erhai-sensors.pack /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW && sync && mv /run/esp/EFI/DARWIN/erhai-sensors.pack.NEW /run/esp/EFI/DARWIN/erhai-sensors.pack && sync; sha256sum /run/esp/EFI/DARWIN/erhai-sensors.pack
+PLAN umount /run/esp; sync; reboot-bootloader
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: fastboot -s SERIAL boot $WORK/opd2413-install/work-keep-091/boot-target.img (verify default system boot clears PMIC SDAM2 guard counters before flashing boot_a)
+PLAN when boot_a lacks this bundle's Stage 0 and UEFI: fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/work-keep-091/boot-target.img; fastboot boot installer.img; sha256sum /dev/disk/by-partlabel/boot_a
+Read-only plan. Add --execute to run this installation, which keeps Android and Linux.
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+Returned to fastboot without issuing storage write commands.

@@ -1,0 +1,1397 @@
+==> 2026-12-13 15:49:25 phase 1: desktop as UID 57631
+/dev/nvme0n1p2  116G   47G   64G   43% /
+Setting up a new Darling prefix at /home/builder/.darling
+Warning: failed to increase FD rlimit: Operation not permitted
+signing /build/utilities/install/usr/local/bin/gop-shot in place
+signing /build/utilities/install/usr/local/bin/gop-shot as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/bin/gop-shot
+signing /build/utilities/install/usr/local/bin/erhai-torch in place
+signing /build/utilities/install/usr/local/bin/erhai-torch as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/bin/erhai-torch
+signing /build/utilities/install/usr/local/bin/erhai-pen in place
+signing /build/utilities/install/usr/local/bin/erhai-pen as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/bin/erhai-pen
+signing /build/utilities/install/usr/local/bin/erhai-bench in place
+signing /build/utilities/install/usr/local/bin/erhai-bench as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/bin/erhai-bench
+setting entitlements XML for main signing target from path /build/utilities/camera-entitlements.plist
+signing /build/utilities/install/usr/local/bin/erhai-camera in place
+signing /build/utilities/install/usr/local/bin/erhai-camera as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/bin/erhai-camera
+setting entitlements XML for main signing target from path /build/utilities/camera-entitlements.plist
+signing /build/utilities/install/Applications/ErhaiCamera.app/Contents/MacOS/ErhaiCamera in place
+signing /build/utilities/install/Applications/ErhaiCamera.app/Contents/MacOS/ErhaiCamera as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/Applications/ErhaiCamera.app/Contents/MacOS/ErhaiCamera
+/build/utilities/install
+patching file tooling/native/pianousb-shell/pianousb-shell.c
+signing /build/utilities/install/usr/local/libexec/pianousb-shell in place
+signing /build/utilities/install/usr/local/libexec/pianousb-shell as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/libexec/pianousb-shell
+setting entitlements XML for main signing target from path /build/utilities/erhai-osk.entitlements.plist
+signing /build/utilities/install/usr/local/libexec/erhai-osk in place
+signing /build/utilities/install/usr/local/libexec/erhai-osk as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/libexec/erhai-osk
+signing /build/utilities/install/usr/local/libexec/erhai-thermald in place
+signing /build/utilities/install/usr/local/libexec/erhai-thermald as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/libexec/erhai-thermald
+signing /build/utilities/install/Applications/ErhaiStatus.app/Contents/MacOS/ErhaiStatus in place
+signing /build/utilities/install/Applications/ErhaiStatus.app/Contents/MacOS/ErhaiStatus as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/Applications/ErhaiStatus.app/Contents/MacOS/ErhaiStatus
+setting entitlements XML for main signing target from path /build/utilities/erhai-bt-probe.entitlements.plist
+signing /build/utilities/install/usr/local/bin/erhai-bt-probe in place
+signing /build/utilities/install/usr/local/bin/erhai-bt-probe as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/bin/erhai-bt-probe
+signing /build/utilities/install/usr/local/bin/erhai-abi-probe in place
+signing /build/utilities/install/usr/local/bin/erhai-abi-probe as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/install/usr/local/bin/erhai-abi-probe
+signing /build/utilities/boot-switch-macos in place
+signing /build/utilities/boot-switch-macos as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/utilities/boot-switch-macos
+Setting up a new Darling prefix at /home/builder/.darling
+Warning: failed to increase FD rlimit: Operation not permitted
+signing /build/rotate/piano-rotated in place
+signing /build/rotate/piano-rotated as a Mach-O binary
+parsing Mach-O
+writing Mach-O to /build/rotate/piano-rotated
+warn: getpwuid_r: couldn't get user data
+info: profile set to 'minimal'
+info: default host triple is x86_64-unknown-linux-gnu
+info: syncing channel updates for 'nightly-2026-09-05-x86_64-unknown-linux-gnu'
+info: latest update on 2026-09-05, rust version 1.100.0-nightly (0ed41eb41 2026-09-04)
+info: downloading component 'cargo'
+info: downloading component 'rust-src'
+info: downloading component 'rust-std'
+info: downloading component 'rustc'
+info: installing component 'cargo'
+info: installing component 'rust-src'
+info: installing component 'rust-std'
+info: installing component 'rustc'
+
+info: default toolchain set to 'nightly-2026-09-05-x86_64-unknown-linux-gnu'
+  nightly-2026-09-05-x86_64-unknown-linux-gnu installed - rustc 1.100.0-nightly (0ed41eb41 2026-09-04)
+
+
+Rust is installed now. Great!
+
+To get started you need Cargo's bin directory (/build/metal/cargo/bin) in your 
+PATH
+environment variable. This has not been done automatically.
+
+To configure your current shell, you need to source
+the corresponding env file under /build/metal/cargo.
+
+This is usually done by running one of the following (note the leading DOT):
+. "/build/metal/cargo/env"            # For sh/bash/zsh/ash/dash/pdksh
+source "/build/metal/cargo/env.fish"  # For fish
+source $"/build/metal/cargo/env.nu"  # For nushell
+cargo-x86_64-unknown-linux-gnu
+rust-src
+rust-std-x86_64-unknown-linux-gnu
+rustc-x86_64-unknown-linux-gnu
+/root/onepluspad-2pro-v0.9.1/output/turnip/mesa
+The Meson build system
+Version: 1.10.1
+Source dir: /build/turnip/mesa
+Build dir: /build/turnip/compile
+Build type: cross build
+DEPRECATION: Option "shared-glapi" is deprecated
+Project name: mesa
+Project version: 27.0.0-devel
+C compiler for the host machine: /usr/bin/ccache /usr/lib/llvm-21/bin/clang (clang 21.1.8 "Ubuntu clang version 21.1.8 (6ubuntu1)")
+C linker for the host machine: /usr/bin/ccache /usr/lib/llvm-21/bin/clang ld64 classic  PROJECT:ld64
+C++ compiler for the host machine: /usr/bin/ccache /usr/lib/llvm-21/bin/clang++ (clang 21.1.8 "Ubuntu clang version 21.1.8 (6ubuntu1)")
+C++ linker for the host machine: /usr/bin/ccache /usr/lib/llvm-21/bin/clang++ ld64 classic  PROJECT:ld64
+C compiler for the build machine: /usr/bin/sccache cc (gcc 13.4.0 "cc (Ubuntu 13.4.0-10ubuntu1) 13.4.0")
+C linker for the build machine: cc ld.bfd 2.46
+C++ compiler for the build machine: /usr/bin/sccache c++ (gcc 13.4.0 "c++ (Ubuntu 13.4.0-10ubuntu1) 13.4.0")
+C++ linker for the build machine: c++ ld.bfd 2.46
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: arm64
+Target machine cpu family: aarch64
+Target machine cpu: arm64
+Objective-C compiler for the host machine: /usr/bin/ccache /usr/lib/llvm-21/bin/clang (clang 21.1.8)
+Objective-C linker for the host machine: /usr/bin/ccache /usr/lib/llvm-21/bin/clang ld64 classic  PROJECT:ld64
+Checking for size of "void*" : 8 
+mesa/meson.build:654: WARNING: cannot auto-detect -mtls-dialect when cross-compiling, using compiler default
+Dependency libglvnd skipped: feature glvnd disabled
+Program glslangValidator found: YES (/usr/bin/glslangValidator)
+Dependency libva skipped: feature gallium-va disabled
+Program python3.16 found: NO
+Program python3.15 found: NO
+Program python3.14 found: YES 3.14.4 3.14.4 (/usr/bin/python3.14)
+Fetching value of define "ETIME" : 101 
+Compiler for C supports arguments -gsplit-dwarf: YES 
+Compiler for C supports link arguments -Wl,--gdb-index: NO 
+Checking for function "bswap32" : YES 
+Checking for function "bswap64" : YES 
+Checking for function "clz" : YES 
+Checking for function "clzll" : YES 
+Checking for function "ctz" : YES 
+Checking for function "expect" : YES 
+Checking for function "ffs" : YES 
+Checking for function "ffsll" : YES 
+Checking for function "popcount" : YES 
+Checking for function "popcountll" : YES 
+Checking for function "unreachable" : YES 
+Checking for function "types_compatible_p" : YES 
+Checking for function "__builtin_add_overflow" : YES 
+Checking for function "__builtin_add_overflow_p" : NO 
+Checking for function "__builtin_sub_overflow_p" : NO 
+Checking for function "__builtin_arm_get_fpscr" : NO 
+Checking for function "__builtin_arm_set_fpscr" : NO 
+Checking for function "__builtin_aarch64_get_fpcr" : NO 
+Checking for function "__builtin_aarch64_set_fpcr" : NO 
+Compiler for C supports function attribute const: YES 
+Compiler for C supports function attribute flatten: YES 
+Compiler for C supports function attribute malloc: YES 
+Compiler for C supports function attribute pure: YES 
+Compiler for C supports function attribute unused: YES 
+Compiler for C supports function attribute warn_unused_result: YES 
+Compiler for C supports function attribute weak: YES 
+Compiler for C supports function attribute format: YES 
+Compiler for C supports function attribute packed: YES 
+Compiler for C supports function attribute returns_nonnull: YES 
+Compiler for C supports function attribute alias: NO 
+Compiler for C supports function attribute noreturn: YES 
+Compiler for C supports function attribute optimize: NO 
+Compiler for C supports function attribute cold: YES 
+Compiler for C supports function attribute visibility:hidden: YES 
+Checking if "__uint128_t" compiles: YES 
+Checking for function "fmemopen" : YES 
+Checking for function "mallinfo2" : NO 
+Checking if "gc-sections" links: NO 
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+Compiler for C supports arguments -Werror=missing-prototypes: YES 
+Compiler for C supports arguments -Werror=return-type: YES 
+Compiler for C supports arguments -Werror=empty-body: YES 
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES 
+Compiler for C supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C supports arguments -Wmisleading-indentation: YES 
+Compiler for C supports arguments -Wno-error=maybe-uninitialized: NO 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-format-truncation: YES 
+Compiler for C supports arguments -Wno-nonnull-compare: NO 
+Compiler for C supports arguments -fno-math-errno: YES 
+Compiler for C supports arguments -fno-trapping-math: YES 
+Compiler for C supports arguments -Qunused-arguments: YES 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C supports arguments -fzero-init-padding-bits=unions: NO 
+Compiler for C supports arguments -Wno-microsoft-enum-value: YES 
+Compiler for C supports arguments -Wno-unused-function: YES 
+Compiler for C supports arguments -fansi-escape-codes: YES 
+Compiler for C supports arguments -Werror=format: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Werror=thread-safety: YES 
+Compiler for C supports arguments -Wno-unused-variable: YES 
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C supports arguments /wd4189: NO 
+Compiler for C++ supports arguments -Werror=return-type: YES 
+Compiler for C++ supports arguments -Werror=empty-body: YES 
+Compiler for C++ supports arguments -Wmisleading-indentation: YES 
+Compiler for C++ supports arguments -Wno-error=maybe-uninitialized: NO 
+Compiler for C++ supports arguments -Wno-non-virtual-dtor: YES 
+Compiler for C++ supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C++ supports arguments -Wno-format-truncation: YES 
+Compiler for C++ supports arguments -fno-math-errno: YES 
+Compiler for C++ supports arguments -fno-trapping-math: YES 
+Compiler for C++ supports arguments -Qunused-arguments: YES 
+Compiler for C++ supports arguments -flifetime-dse=1: NO 
+Compiler for C++ supports arguments -Wno-unknown-pragmas: YES 
+Compiler for C++ supports arguments -fzero-init-padding-bits=unions: NO 
+Compiler for C++ supports arguments -Wno-microsoft-enum-value: YES 
+Compiler for C++ supports arguments -fansi-escape-codes: YES 
+Compiler for C++ supports arguments -Werror=format: YES 
+Compiler for C++ supports arguments -Wformat-security: YES 
+Compiler for C++ supports arguments -Wno-unused-variable: YES 
+Compiler for C++ supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C++ supports arguments /wd4189: NO 
+Compiler for C supports arguments -Wno-override-init: YES 
+Compiler for C supports arguments -Wno-initializer-overrides: YES 
+Compiler for C supports arguments -Werror=pointer-arith: YES 
+Compiler for C supports arguments -Werror=vla: YES 
+Compiler for C supports arguments -Werror=gnu-empty-initializer: YES 
+Compiler for C supports arguments -Wgnu-pointer-arith: YES 
+Compiler for C++ supports arguments -Werror=pointer-arith: YES 
+Compiler for C++ supports arguments -Werror=vla: YES 
+Compiler for C++ supports arguments -Werror=gnu-empty-initializer: YES 
+Compiler for C++ supports arguments -Wgnu-pointer-arith: YES 
+Compiler for C supports arguments -Werror=date-time: YES 
+Compiler for C supports arguments -Werror=gnu-alignof-expression: YES 
+Compiler for C supports arguments -Werror=ignored-qualifiers: YES 
+Compiler for C supports arguments -Werror=implicit-fallthrough: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Compiler for C supports arguments -Werror=missing-prototypes: YES (cached)
+Compiler for C supports arguments -Werror=pragma-pack: YES 
+Compiler for C supports arguments -Werror=pragma-pack-suspicious-include: YES 
+Compiler for C supports arguments -Werror=sizeof-array-div: YES 
+Compiler for C supports arguments -Werror=string-plus-int: YES 
+Compiler for C supports arguments -Werror=unreachable-code-loop-increment: YES 
+Compiler for C++ supports arguments -D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS: YES 
+Compiler for C++ supports arguments -Werror=date-time: YES 
+Compiler for C++ supports arguments -Werror=gnu-alignof-expression: YES 
+Compiler for C++ supports arguments -Werror=ignored-qualifiers: YES 
+Compiler for C++ supports arguments -Werror=implicit-fallthrough: YES 
+Compiler for C++ supports arguments -Werror=pragma-pack: YES 
+Compiler for C++ supports arguments -Werror=pragma-pack-suspicious-include: YES 
+Compiler for C++ supports arguments -Werror=sizeof-array-div: YES 
+Compiler for C++ supports arguments -Werror=string-plus-int: YES 
+Compiler for C++ supports arguments -Werror=unreachable-code-loop-increment: YES 
+Compiler for C++ supports arguments -Werror=missing-prototypes: YES 
+Checking for function "__builtin_ia32_clflushopt" : NO 
+Checking if "GCC atomic builtins" compiles: YES 
+Checking if "GCC atomic builtins required -latomic" links: YES 
+Checking if "GCC 64bit atomics" with dependency  links: YES 
+Library ws2_32 found: NO
+Header "sys/sysmacros.h" has symbol "major" : NO 
+Header "sys/mkdev.h" has symbol "major" : NO 
+Check usable header "sched.h" : YES 
+Checking for function "sched_getaffinity" : NO 
+Check usable header "sys/sysctl.h" : YES 
+Check usable header "xlocale.h" : YES 
+Check usable header "linux/futex.h" : NO 
+Check usable header "endian.h" : NO 
+Check usable header "dlfcn.h" : YES 
+Check usable header "sys/shm.h" : YES 
+Check usable header "cet.h" : YES 
+Check usable header "pthread_np.h" : NO 
+Check usable header "poll.h" : YES 
+Check usable header "sys/inotify.h" : NO 
+Check usable header "linux/udmabuf.h" : NO 
+Check usable header "fenv.h" : YES 
+Checking for function "strtof" : YES 
+Checking for function "mkostemp" : YES 
+Checking for function "memfd_create" : NO 
+Checking for function "random_r" : NO 
+Checking for function "flock" : YES 
+Checking for function "strtok_r" : YES 
+Checking for function "getrandom" : NO 
+Checking for function "qsort_s" : NO 
+Checking for function "posix_fallocate" : NO 
+Checking for function "secure_getenv" : NO 
+Checking for function "sysconf" : YES 
+Header "unistd.h" has symbol "_SC_PHYS_PAGES" : YES 
+Compiler for C++ supports arguments -fno-permissive: YES 
+Checking if "GNU qsort_r" links: NO 
+Checking if "BSD qsort_r" links: YES 
+Header "time.h" has symbol "struct timespec" : YES 
+Checking for function "thrd_create" : NO 
+Header "errno.h" has symbol "program_invocation_name" : NO 
+Header "math.h" has symbol "issignaling" : NO 
+Checking for function "posix_memalign" : YES 
+Checking whether type "struct dirent" has member "d_type" : YES 
+Checking if "strtod has locale support" links: YES 
+Checking if "Bsymbolic" links: NO 
+Checking if "z nodelete" links: NO 
+Checking if "version-script" links: NO 
+Checking if "dynamic-list" links: NO 
+Compiler for C supports link arguments -Wl,--build-id=sha1: NO 
+Checking for function "dlopen" : YES 
+Checking for function "dladdr" with dependency : YES 
+Checking for function "dl_iterate_phdr" : NO 
+Checking for function "clock_gettime" : YES 
+WARNING: Found pkg-config '/usr/bin/false' but it failed when ran
+Found pkg-config: NO
+Found CMake: NO
+Run-time dependency zlib found: YES 1.2.12
+Dependency libzstd skipped: feature zstd disabled
+Run-time dependency threads found: YES
+Checking for function "pthread_setaffinity_np" with dependency threads: NO 
+Library expat skipped: feature expat disabled
+Library m found: YES
+Run-time dependency libudev found: NO (tried pkgconfig, framework and cmake)
+Dependency llvm(modules: bitwriter, engine, mcdisassembler, core, executionengine, scalaropts, transformutils, instcombine, mcjit) skipped: feature llvm disabled
+Run-time dependency spirv-tools found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency lua54 found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency lua5.4 found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency lua-5.4 found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency lua53 found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency lua5.3 found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency lua-5.3 found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency lua found: NO (tried pkgconfig, framework and cmake)
+Run-time dependency libelf found: NO (tried pkgconfig, framework and cmake)
+Library elf found: NO
+Dependency valgrind skipped: feature valgrind disabled
+Program bison found: YES (/usr/bin/bison)
+Program bison found: YES 3.8.2 3.8.2 (/usr/bin/bison)
+Program flex found: YES (/usr/bin/flex)
+Program ln found: YES (/usr/bin/ln)
+Library System skipped: feature libunwind disabled
+Library sensors skipped: feature lmsensors disabled
+Program nm found: YES (/usr/bin/nm)
+Program symbols-check.py found: YES (/usr/bin/python3 /build/turnip/mesa/bin/symbols-check.py)
+Program install_megadrivers.py found: YES (/usr/bin/python3 /build/turnip/mesa/bin/install_megadrivers.py)
+Compiler for C supports arguments -Wno-error: YES 
+Program decode.py found: YES (/build/turnip/mesa/src/compiler/isaspec/decode.py)
+Program encode.py found: YES (/build/turnip/mesa/src/compiler/isaspec/encode.py)
+Run-time dependency appleframeworks found: YES (QuartzCore, Metal)
+Run-time dependency libarchive found: NO (tried pkgconfig, framework and cmake)
+Looking for a fallback subproject for the dependency libarchive
+Automatic wrap-based subproject downloading is disabled
+Subproject libarchive is buildable: NO (disabling)
+Dependency libarchive from subproject libarchive found: NO (subproject failed to configure)
+Run-time dependency libxml-2.0 found: NO (tried pkgconfig, framework and cmake)
+Looking for a fallback subproject for the dependency libxml-2.0
+Automatic wrap-based subproject downloading is disabled
+Subproject libxml2 is buildable: NO (disabling)
+Dependency libxml-2.0 from subproject libxml2 found: NO (subproject failed to configure)
+Program gzip found: YES (/usr/bin/gzip)
+Run-time dependency libconfig found: NO (tried pkgconfig, framework and cmake)
+ncursesw6-config found: NO
+Run-time dependency curses found: YES 6.0
+Run-time dependency appleframeworks found: YES (IOKit, CoreGraphics, Foundation, QuartzCore)
+Compiler for C++ supports arguments -fno-exceptions: YES 
+Compiler for C++ supports arguments -fno-rtti: YES 
+Compiler for C++ supports arguments -Wno-address-of-temporary: YES 
+Compiler for C++ supports arguments -Wno-array-bounds: YES 
+Compiler for C++ supports arguments -Wno-c++11-narrowing: YES 
+Compiler for C++ supports arguments -Wno-c99-designator: YES 
+Compiler for C++ supports arguments -Wno-class-memaccess: NO 
+Compiler for C++ supports arguments -Wno-missing-braces: YES 
+Compiler for C++ supports arguments -Wno-narrowing: YES 
+Compiler for C++ supports arguments -Wno-pointer-arith: YES 
+Compiler for C++ supports arguments -Wno-reorder-init-list: YES 
+Compiler for C++ supports arguments -Wno-sign-compare: YES 
+Compiler for C++ supports arguments -Wno-switch: YES 
+Compiler for C++ supports arguments -Wno-unused-function: YES 
+Compiler for C++ supports arguments -Wno-vla-cxx-extension: YES 
+Compiler for C++ supports arguments -Wno-writable-strings: YES 
+Compiler for C++ supports arguments -Wno-write-strings: YES 
+Program sphinx-build skipped: feature html-docs disabled
+Build targets in project: 136
+
+mesa 27.0.0-devel
+
+  Directories
+    prefix                : /usr/local
+    libdir                : lib
+    includedir            : include
+
+  Common C and C++ arguments
+    c_cpp_args            :
+
+  OpenGL
+    OpenGL                : NO
+    ES1                   : NO
+    ES2                   : NO
+    GLVND                 : NO
+
+  DRI
+    Platform              : apple
+    Driver dir            : /usr/local/lib/dri
+
+  GLX
+    Enabled               : NO
+    Provider              : None
+
+  EGL
+    Enabled               : NO
+
+  GBM
+    Enabled               : NO
+
+  Vulkan
+    Drivers               : freedreno
+    Platforms             : macos
+    ICD dir               : share/vulkan/icd.d
+    Intel Ray tracing     : NO
+
+  Video
+    Codecs                : NO
+    APIs                  : vulkan
+    Encoding              : NO
+
+  LLVM
+    Required              : disabled
+
+  Gallium
+    Enabled               : NO
+
+  Perfetto
+    Enabled               : NO
+
+  Teflon (TensorFlow Lite delegate)
+    Enabled               : NO
+
+  Torx (PyTorch backend)
+    Enabled               : NO
+
+  Subprojects
+    libarchive            : NO
+                            Automatic wrap-based subproject downloading is disabled
+    libxml2               : NO
+                            Automatic wrap-based subproject downloading is disabled
+
+  User defined options
+    Cross files           : /build/turnip/darwin.cross
+    b_ndebug              : true
+    build-tests           : false
+    buildtype             : release
+    egl                   : disabled
+    expat                 : disabled
+    freedreno-kmds        : darwin
+    gallium-drivers       : 
+    gbm                   : disabled
+    gles1                 : disabled
+    gles2                 : disabled
+    glx                   : disabled
+    libunwind             : disabled
+    llvm                  : disabled
+    lmsensors             : disabled
+    opengl                : false
+    platforms             : macos
+    shader-cache          : disabled
+    shared-glapi          : disabled
+    tools                 : 
+    tu-build-id           : 9085fbebc24c676ab0f7bb69abf4a75f339e9a80
+    tu-builtin-pack-header: 
+    tu-builtin-source-id  : 0000000000000000000000000000000000000000000000000000000000000000
+    tu-darwin-abi-dir     : /build/turnip/abi
+    valgrind              : disabled
+    video-codecs          : 
+    vulkan-drivers        : freedreno
+    vulkan-layers         : 
+    wrap_mode             : nodownload
+    xmlconfig             : disabled
+    zstd                  : disabled
+
+Found ninja-1.13.2 at /usr/bin/ninja
+WARNING: Cross file does not specify strip binary, result will not be stripped.
+WARNING: Cross file does not specify strip binary, result will not be stripped.
+ninja: Entering directory `/build/turnip/compile'
+[1/676] Generating src/freedreno/registers/adreno/a8xx_perfcntrs.py with a custom command (wrapped by meson to capture output)
+[2/676] Generating src/freedreno/registers/adreno/a8xx_enums.py with a custom command (wrapped by meson to capture output)
+[3/676] Generating src/freedreno/registers/adreno/a5xx.py with a custom command (wrapped by meson to capture output)
+[4/676] Generating src/freedreno/registers/adreno/a7xx_enums.py with a custom command (wrapped by meson to capture output)
+[5/676] Generating src/freedreno/registers/adreno/a6xx_descriptors.py with a custom command (wrapped by meson to capture output)
+[6/676] Generating src/freedreno/registers/adreno/a2xx.py with a custom command (wrapped by meson to capture output)
+[7/676] Generating src/freedreno/registers/adreno/a6xx_enums.py with a custom command (wrapped by meson to capture output)
+[8/676] Generating src/freedreno/registers/adreno/a7xx_perfcntrs.py with a custom command (wrapped by meson to capture output)
+[9/676] Generating src/freedreno/registers/adreno/a3xx.py with a custom command (wrapped by meson to capture output)
+[10/676] Generating src/freedreno/registers/adreno/a8xx_descriptors.py with a custom command (wrapped by meson to capture output)
+[11/676] Generating src/freedreno/registers/adreno/a4xx.py with a custom command (wrapped by meson to capture output)
+[12/676] Generating src/util/driconf_static.h with a custom command
+[13/676] Generating src/git_sha1.h with a custom command
+[14/676] Generating src/freedreno/registers/adreno/a6xx.py with a custom command (wrapped by meson to capture output)
+[15/676] Generating src/freedreno/registers/adreno/a6xx_perfcntrs.py with a custom command (wrapped by meson to capture output)
+[16/676] Generating src/util/shader_stats.h with a custom command (wrapped by meson to capture output)
+[17/676] Generating src/compiler/builtin_types.c with a custom command
+[18/676] Generating src/compiler/nir/nir_intrinsics.h with a custom command
+[19/676] Generating src/compiler/nir/nir_intrinsics_indices.h with a custom command
+[20/676] Generating src/util/format/u_format_gen.h with a custom command (wrapped by meson to capture output)
+[21/676] Generating src/compiler/spirv/vtn_generator_ids.h with a custom command
+[22/676] Generating src/compiler/spirv/vtn_gather_types.c with a custom command
+[23/676] Generating src/compiler/nir/nir_intrinsic.c with a custom command
+[24/676] Generating src/compiler/nir/nir_opcodes.c with a custom command (wrapped by meson to capture output)
+[25/676] Generating src/compiler/ir_expression_operation.h with a custom command (wrapped by meson to capture output)
+[26/676] Generating src/util/format/u_format_pack.h with a custom command (wrapped by meson to capture output)
+[27/676] Generating src/compiler/nir/nir_constant_expressions.c with a custom command (wrapped by meson to capture output)
+[28/676] Generating src/compiler/nir/nir_opcodes.h with a custom command (wrapped by meson to capture output)
+[29/676] Generating src/compiler/nir/nir_builder_opcodes.h with a custom command (wrapped by meson to capture output)
+[30/676] Generating src/compiler/spirv/spirv_info with a custom command
+[31/676] Generating src/compiler/builtin_types.h with a custom command
+[32/676] Generating src/vulkan/util/vk_dispatch_table with a custom command
+[33/676] Generating src/vulkan/util/vk_struct_type_cast with a custom command
+[34/676] Generating src/vulkan/util/vk_enum_to_str with a custom command
+[35/676] Generating src/util/format/u_format_table.c with a custom command (wrapped by meson to capture output)
+[36/676] Generating src/vulkan/runtime/bvh/leaf.spv.h with a custom command
+[37/676] Generating src/vulkan/runtime/vk_physical_device_features with a custom command
+[38/676] Generating src/vulkan/runtime/bvh/lbvh_generate_ir.spv.h with a custom command
+[39/676] Generating src/vulkan/runtime/vk_common_entrypoints with a custom command
+[40/676] Generating src/vulkan/runtime/vk_cmd_enqueue_entrypoints with a custom command
+[41/676] Generating src/vulkan/util/vk_extensions with a custom command
+[42/676] Generating src/vulkan/runtime/vk_dispatch_trampolines with a custom command
+[43/676] Generating src/vulkan/runtime/bvh/lbvh_main.spv.h with a custom command
+[44/676] Generating src/vulkan/runtime/vk_physical_device_properties with a custom command
+[45/676] Generating src/vulkan/runtime/bvh/id_prefix_sum.spv.h with a custom command
+[46/676] Generating src/vulkan/runtime/bvh/morton_sort_64.spv.h with a custom command
+[47/676] Generating src/vulkan/runtime/vk_synchronization_helpers with a custom command
+[48/676] Generating src/vulkan/runtime/bvh/morton_sort_32.spv.h with a custom command
+[49/676] Generating src/vulkan/runtime/vk_physical_device_spirv_caps with a custom command
+[50/676] Generating src/util/format_srgb with a custom command (wrapped by meson to capture output)
+[51/676] Generating src/vulkan/runtime/vk_cmd_queue with a custom command
+[52/676] Generating src/vulkan/runtime/astc_spv.h with a custom command
+[53/676] Generating src/vulkan/runtime/bvh/ploc_internal.spv.h with a custom command
+[54/676] Generating src/vulkan/runtime/bvh/hploc_internal.spv.h with a custom command
+[55/676] Generating src/freedreno/registers/adreno/adreno_pm4.xml.h with a custom command (wrapped by meson to capture output)
+[56/676] Generating src/vulkan/runtime/bvh/pair_triangles.spv.h with a custom command
+[57/676] Generating src/freedreno/registers/adreno/a3xx.xml.h with a custom command (wrapped by meson to capture output)
+[58/676] Generating src/freedreno/registers/adreno/adreno-pm4-pack.xml.h with a custom command (wrapped by meson to capture output)
+[59/676] Generating src/freedreno/registers/adreno/a2xx.xml.h with a custom command (wrapped by meson to capture output)
+[60/676] Generating src/freedreno/registers/adreno/a4xx.xml.h with a custom command (wrapped by meson to capture output)
+[61/676] Generating src/freedreno/registers/adreno/a6xx_enums.xml.h with a custom command (wrapped by meson to capture output)
+[62/676] Generating src/freedreno/registers/adreno/a6xx_descriptors.xml.h with a custom command (wrapped by meson to capture output)
+[63/676] Generating src/freedreno/registers/adreno/a6xx.xml.h with a custom command (wrapped by meson to capture output)
+[64/676] Generating src/freedreno/registers/adreno/a7xx_enums.xml.h with a custom command (wrapped by meson to capture output)
+[65/676] Generating src/freedreno/registers/adreno/a5xx.xml.h with a custom command (wrapped by meson to capture output)
+[66/676] Generating src/freedreno/registers/adreno/a6xx_perfcntrs.xml.h with a custom command (wrapped by meson to capture output)
+[67/676] Generating src/freedreno/registers/adreno/a7xx_perfcntrs.xml.h with a custom command (wrapped by meson to capture output)
+[68/676] Generating src/freedreno/registers/adreno/a8xx_enums.xml.h with a custom command (wrapped by meson to capture output)
+[69/676] Generating src/freedreno/registers/adreno/a8xx_descriptors.xml.h with a custom command (wrapped by meson to capture output)
+[70/676] Generating src/vulkan/wsi/wsi_entrypoints with a custom command
+[71/676] Generating src/freedreno/registers/adreno/a8xx_perfcntrs.xml.h with a custom command (wrapped by meson to capture output)
+[72/676] Generating src/freedreno/registers/adreno/adreno_control_regs.xml.h with a custom command (wrapped by meson to capture output)
+[73/676] Generating src/freedreno/registers/adreno/ocmem.xml.h with a custom command (wrapped by meson to capture output)
+[74/676] Generating src/freedreno/registers/adreno/adreno_pipe_regs.xml.h with a custom command (wrapped by meson to capture output)
+[75/676] Generating src/freedreno/registers/adreno/a6xx_gmu.xml.h with a custom command (wrapped by meson to capture output)
+[76/676] Generating src/freedreno/registers/adreno/adreno_common.xml.h with a custom command (wrapped by meson to capture output)
+[77/676] Generating src/freedreno/ir3/ir3_lexer.c with a custom command
+[78/676] Compiling C object src/c11/impl/libmesa_util_c11.a.p/time.c.o
+[79/676] Compiling C object src/c11/impl/libmesa_util_c11.a.p/threads_posix.c.o
+[80/676] Compiling C object src/util/blake3/libblake3.a.p/blake3.c.o
+[81/676] Compiling C object src/util/blake3/libblake3.a.p/blake3_dispatch.c.o
+[82/676] Generating src/freedreno/registers/adreno/a2xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[83/676] Compiling C object src/util/blake3/libblake3.a.p/blake3_portable.c.o
+[84/676] Compiling C object src/util/blake3/libblake3.a.p/blake3_neon.c.o
+[85/676] Generating src/freedreno/registers/adreno/a5xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[86/676] Compiling C object src/util/libmesa_util_simd.a.p/streaming-load-memcpy.c.o
+[87/676] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_srgb.c.o
+[88/676] Compiling C object src/util/libmesa_util.a.p/anon_file.c.o
+[89/676] Generating src/freedreno/registers/adreno/a8xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[90/676] Compiling C object src/util/libmesa_util.a.p/meson-generated_.._format_u_format_table.c.o
+[91/676] Generating src/freedreno/registers/adreno/a6xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[92/676] Compiling C object src/util/libmesa_util.a.p/blob.c.o
+[93/676] Compiling C object src/util/libmesa_util.a.p/cnd_monotonic.c.o
+[94/676] Compiling C object src/util/libmesa_util.a.p/build_id.c.o
+[95/676] Compiling C object src/util/libmesa_util.a.p/bitscan.c.o
+[96/676] Generating src/freedreno/registers/adreno/a7xx_perfcntrs.json.h with a custom command (wrapped by meson to capture output)
+[97/676] Compiling C object src/util/libmesa_util.a.p/disk_cache.c.o
+[98/676] Compiling C object src/util/libmesa_util.a.p/compress.c.o
+[99/676] Compiling C object src/util/libmesa_util.a.p/thread_sched.c.o
+[100/676] Compiling C object src/util/libmesa_util.a.p/crc32.c.o
+[101/676] Compiling C object src/util/libmesa_util.a.p/dag.c.o
+[102/676] Compiling C object src/util/libmesa_util.a.p/double.c.o
+[103/676] Compiling C object src/util/libmesa_util.a.p/disk_cache_os.c.o
+[104/676] Compiling C object src/util/libmesa_util.a.p/fast_idiv_by_const.c.o
+[105/676] Compiling C object src/util/libmesa_util.a.p/float8.c.o
+[106/676] Compiling C object src/util/libmesa_util.a.p/fossilize_db.c.o
+[107/676] Compiling C object src/util/libmesa_util.a.p/futex.c.o
+[108/676] Compiling C object src/util/libmesa_util.a.p/helpers.c.o
+[109/676] Compiling C object src/util/libmesa_util.a.p/half_float.c.o
+[110/676] Compiling C object src/util/libmesa_util.a.p/hash_table.c.o
+[111/676] Compiling C object src/util/libmesa_util.a.p/lut.c.o
+[112/676] Compiling C object src/util/libmesa_util.a.p/memstream.c.o
+[113/676] Compiling C object src/util/libmesa_util.a.p/u_idalloc.c.o
+[114/676] Compiling C object src/util/libmesa_util.a.p/mesa-blake3.c.o
+[115/676] Compiling C object src/util/libmesa_util.a.p/log.c.o
+[116/676] Compiling C object src/util/libmesa_util.a.p/os_time.c.o
+[117/676] Compiling C object src/util/libmesa_util.a.p/os_file.c.o
+[118/676] Compiling C object src/util/libmesa_util.a.p/os_file_notify.c.o
+[119/676] Compiling C object src/util/libmesa_util.a.p/os_memory_fd.c.o
+[120/676] Compiling C object src/util/libmesa_util.a.p/os_socket.c.o
+[121/676] Compiling C object src/util/libmesa_util.a.p/os_misc.c.o
+[122/676] Compiling C object src/util/libmesa_util.a.p/pb_slab.c.o
+[123/676] Compiling C object src/util/libmesa_util.a.p/u_process.c.o
+[124/676] Compiling C object src/util/libmesa_util.a.p/rwlock.c.o
+[125/676] Compiling C object src/util/libmesa_util.a.p/perf_u_trace.c.o
+[126/676] Compiling C object src/util/libmesa_util.a.p/rand_xor.c.o
+[127/676] Compiling C object src/util/libmesa_util.a.p/ralloc.c.o
+[128/676] Generating src/freedreno/registers/adreno.xml.h with a custom command (wrapped by meson to capture output)
+[129/676] Compiling C object src/util/libmesa_util.a.p/range_minimum_query.c.o
+[130/676] Compiling C object src/util/libmesa_util.a.p/register_allocate.c.o
+[131/676] Compiling C object src/util/libmesa_util.a.p/rb_tree.c.o
+[132/676] Compiling C object src/util/libmesa_util.a.p/rgtc.c.o
+[133/676] Compiling C object src/util/libmesa_util.a.p/set.c.o
+[134/676] Compiling C object src/util/libmesa_util.a.p/softfloat.c.o
+[135/676] Compiling C object src/util/libmesa_util.a.p/simple_mtx.c.o
+[136/676] Compiling C object src/util/libmesa_util.a.p/slab.c.o
+[137/676] Compiling C++ object src/util/libmesa_util.a.p/u_qsort.cpp.o
+[138/676] Compiling C object src/util/libmesa_util.a.p/string_buffer.c.o
+[139/676] Compiling C object src/util/libmesa_util.a.p/strndup.c.o
+[140/676] Generating src/freedreno/isa/ir3-isa with a custom command
+[141/676] Compiling C object src/util/libmesa_util.a.p/strtod.c.o
+[142/676] Compiling C object src/util/libmesa_util.a.p/sparse_array.c.o
+[143/676] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts.cpp.o
+[144/676] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc.cpp.o
+[145/676] Compiling C object src/util/libmesa_util.a.p/u_atomic.c.o
+[146/676] Compiling C object src/util/libmesa_util.a.p/u_dl.c.o
+[147/676] Compiling C object src/util/libmesa_util.a.p/texcompress_etc.c.o
+[148/676] Compiling C object src/util/libmesa_util.a.p/u_call_once.c.o
+[149/676] Compiling C object src/util/libmesa_util.a.p/u_dynarray.c.o
+[150/676] Compiling C object src/util/libmesa_util.a.p/u_hash_table.c.o
+[151/676] Compiling C object src/util/libmesa_util.a.p/u_queue.c.o
+[152/676] Compiling C object src/util/libmesa_util.a.p/u_range_remap.c.o
+[153/676] Compiling C object src/util/libmesa_util.a.p/u_string.c.o
+[154/676] Compiling C object src/util/libmesa_util.a.p/u_thread.c.o
+[155/676] Compiling C object src/util/libmesa_util.a.p/u_vector.c.o
+[156/676] Compiling C object src/util/libmesa_util.a.p/u_shader_variant_cache.c.o
+[157/676] Compiling C object src/util/libmesa_util.a.p/u_math.c.o
+[158/676] Compiling C++ object src/util/libmesa_util.a.p/texcompress_astc_luts_wrap.cpp.o
+[159/676] Compiling C object src/util/libmesa_util.a.p/u_mm.c.o
+[160/676] Compiling C object src/util/libmesa_util.a.p/u_debug.c.o
+[161/676] Compiling C object src/util/libmesa_util.a.p/u_cpu_detect.c.o
+[162/676] Compiling C object src/util/libmesa_util.a.p/u_printf.c.o
+[163/676] Compiling C object src/util/libmesa_util.a.p/u_worklist.c.o
+[164/676] Compiling C object src/util/libmesa_util.a.p/u_debug_memory.c.o
+[165/676] Generating src/freedreno/registers/adreno/a6xx-pack.xml.h with a custom command (wrapped by meson to capture output)
+[166/676] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db.c.o
+[167/676] Compiling C object src/util/libmesa_util.a.p/mesa_cache_db_multipart.c.o
+[168/676] Compiling C object src/util/libmesa_util.a.p/cache_ops_aarch64.c.o
+[169/676] Compiling C object src/util/libmesa_util.a.p/format_u_format.c.o
+[170/676] Compiling C object src/util/libmesa_util.a.p/vl_zscan_data.c.o
+[171/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_bptc.c.o
+[172/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_etc.c.o
+[173/676] Compiling C object src/util/libmesa_util.a.p/vma.c.o
+[174/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_fxt1.c.o
+[175/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_other.c.o
+[176/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_latc.c.o
+[177/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_rgtc.c.o
+[178/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_s3tc.c.o
+[179/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_tests.c.o
+[180/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_yuv.c.o
+[181/676] Compiling C object src/util/libmesa_util.a.p/u_debug_stack.c.o
+[182/676] Compiling C object src/util/libmesa_util.a.p/u_debug_symbol.c.o
+[183/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_unpack_neon.c.o
+[184/676] Compiling C object src/util/libmesa_util.a.p/format_u_format_zs.c.o
+[185/676] Compiling C object src/util/libxmlconfig.a.p/xmlconfig.c.o
+[186/676] Compiling C object src/compiler/libcompiler.a.p/meson-generated_.._builtin_types.c.o
+[187/676] Compiling C object src/compiler/libcompiler.a.p/glsl_types.c.o
+[188/676] Compiling C object src/compiler/libcompiler.a.p/shader_enums.c.o
+[189/676] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_constant_expressions.c.o
+[190/676] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_intrinsics.c.o
+[191/676] Compiling C object src/compiler/nir/libnir.a.p/nir_builtin_builder.c.o
+[192/676] Compiling C object src/compiler/nir/libnir.a.p/nir_builder.c.o
+[193/676] Compiling C object src/compiler/nir/libnir.a.p/nir_convert_address_format.c.o
+[194/676] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_opcodes.c.o
+[195/676] Compiling C object src/compiler/nir/libnir.a.p/nir.c.o
+[196/676] Compiling C object src/compiler/nir/libnir.a.p/nir_clip_cull_distance_io_utils.c.o
+[197/676] Compiling C object src/compiler/nir/libnir.a.p/nir_clone.c.o
+[198/676] Compiling C object src/compiler/nir/libnir.a.p/nir_control_flow.c.o
+[199/676] Compiling C object src/compiler/nir/libnir.a.p/nir_deref.c.o
+[200/676] Compiling C object src/compiler/nir/libnir.a.p/nir_divergence_analysis.c.o
+[201/676] Compiling C object src/compiler/nir/libnir.a.p/nir_dominance.c.o
+[202/676] Compiling C object src/compiler/nir/libnir.a.p/nir_fixup_is_exported.c.o
+[203/676] Compiling C object src/compiler/nir/libnir.a.p/nir_dominance_lca.c.o
+[204/676] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_info.c.o
+[205/676] Compiling C object src/compiler/nir/libnir.a.p/nir_functions.c.o
+[206/676] Compiling C object src/compiler/nir/libnir.a.p/nir_from_ssa.c.o
+[207/676] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_types.c.o
+[208/676] Compiling C object src/compiler/nir/libnir.a.p/nir_format_convert.c.o
+[209/676] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_output_deps.c.o
+[210/676] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_xfb_info.c.o
+[211/676] Compiling C object src/compiler/nir/libnir.a.p/nir_gather_tcs_info.c.o
+[212/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_group_loads.c.o
+[213/676] Compiling C object src/compiler/nir/libnir.a.p/nir_gs_count_vertices.c.o
+[214/676] Compiling C object src/compiler/nir/libnir.a.p/nir_inline_sysval.c.o
+[215/676] Compiling C object src/compiler/nir/libnir.a.p/nir_inline_uniforms.c.o
+[216/676] Compiling C object src/compiler/nir/libnir.a.p/nir_io_add_xfb_info.c.o
+[217/676] Compiling C object src/compiler/nir/libnir.a.p/nir_liveness.c.o
+[218/676] Compiling C object src/compiler/nir/libnir.a.p/nir_loop_analyze.c.o
+[219/676] Compiling C object src/compiler/nir/libnir.a.p/nir_instr_set.c.o
+[220/676] Compiling C object src/compiler/nir/libnir.a.p/nir_linking_helpers.c.o
+[221/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_abort.c.o
+[222/676] Compiling C object src/compiler/nir/libnir.a.p/nir_legacy.c.o
+[223/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alu.c.o
+[224/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alu_width.c.o
+[225/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_amul.c.o
+[226/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_atomics_to_ssbo.c.o
+[227/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_alpha.c.o
+[228/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bool_to_float.c.o
+[229/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_array_deref_of_vec.c.o
+[230/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bitmap.c.o
+[231/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_blend.c.o
+[232/676] Generating src/freedreno/ir3/ir3_nir_imul.c with a custom command (wrapped by meson to capture output)
+[233/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bool_to_int32.c.o
+[234/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_calls_to_builtins.c.o
+[235/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip.c.o
+[236/676] Generating src/freedreno/ir3/ir3_nir_trig.c with a custom command (wrapped by meson to capture output)
+[237/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_cl_images.c.o
+[238/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clamp_color_outputs.c.o
+[239/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip_halfz.c.o
+[240/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_continue_constructs.c.o
+[241/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_clip_disable.c.o
+[242/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_variable_initializers.c.o
+[243/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fb_read.c.o
+[244/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_const_arrays_to_uniforms.c.o
+[245/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_cooperative_matrix.c.o
+[246/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_convert_alu_types.c.o
+[247/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_double_ops.c.o
+[248/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_explicit_io.c.o
+[249/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_flatshade.c.o
+[250/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_discard_if.c.o
+[251/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_floats.c.o
+[252/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fp16_conv.c.o
+[253/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fragcoord_wtrans.c.o
+[254/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_fragcolor.c.o
+[255/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_global_vars_to_local.c.o
+[256/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_flrp.c.o
+[257/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_frexp.c.o
+[258/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_gs_intrinsics.c.o
+[259/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_halt_to_return.c.o
+[260/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_goto_ifs.c.o
+[261/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_helper_writes.c.o
+[262/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_frag_coord_to_pixel_coord.c.o
+[263/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_idiv.c.o
+[264/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_load_const_to_scalar.c.o
+[265/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_image.c.o
+[266/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_locals_to_regs.c.o
+[267/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_input_attachments.c.o
+[268/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_indirect_derefs_to_if_else_trees.c.o
+[269/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_image_atomics_to_global.c.o
+[270/676] Generating src/freedreno/ir3/ir3_nir_branch_and_or_not.c with a custom command (wrapped by meson to capture output)
+[271/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_int64.c.o
+[272/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_int_to_float.c.o
+[273/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io.c.o
+[274/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_array_vars_to_elements.c.o
+[275/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_vars_to_temporaries.c.o
+[276/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_interpolation.c.o
+[277/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_indirect_loads.c.o
+[278/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_to_scalar.c.o
+[279/676] Generating src/freedreno/ir3/ir3_nir_triop_bitwise.c with a custom command (wrapped by meson to capture output)
+[280/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_multiview.c.o
+[281/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_io_vars_to_scalar.c.o
+[282/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_mediump.c.o
+[283/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_packing.c.o
+[284/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_is_helper_invocation.c.o
+[285/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_memcpy.c.o
+[286/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_memory_model.c.o
+[287/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_non_uniform_access.c.o
+[288/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_passthrough_edgeflags.c.o
+[289/676] Generating src/freedreno/common/freedreno_devices.h with a custom command (wrapped by meson to capture output)
+[290/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_mem_access_bit_sizes.c.o
+[291/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_phis_to_scalar.c.o
+[292/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_pntc_ytransform.c.o
+[293/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_point_size.c.o
+[294/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_point_smooth.c.o
+[295/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_patch_vertices.c.o
+[296/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_poly_line_smooth.c.o
+[297/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_printf.c.o
+[298/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_reg_intrinsics_to_ssa.c.o
+[299/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_readonly_images_to_tex.c.o
+[300/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_returns.c.o
+[301/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_robust_access.c.o
+[302/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_samplers.c.o
+[303/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_sample_shading.c.o
+[304/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_scratch_to_var.c.o
+[305/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_ssbo.c.o
+[306/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_single_sampled.c.o
+[307/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_task_shader.c.o
+[308/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_shader_calls.c.o
+[309/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_terminate_to_demote.c.o
+[310/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_scratch.c.o
+[311/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tex_shadow.c.o
+[312/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tess_coord_z.c.o
+[313/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_tex.c.o
+[314/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_texcoord_replace.c.o
+[315/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_undef_to_zero.c.o
+[316/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_subgroups.c.o
+[317/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_system_values.c.o
+[318/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_two_sided_color.c.o
+[319/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vars_to_ssa.c.o
+[320/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_texcoord_replace_late.c.o
+[321/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_var_copies.c.o
+[322/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vec_to_regs.c.o
+[323/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_view_index_to_device_index.c.o
+[324/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_viewport_transform.c.o
+[325/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wrmasks.c.o
+[326/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wpos_center.c.o
+[327/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_wpos_ytransform.c.o
+[328/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_xfb_to_stores.c.o
+[329/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_bit_size.c.o
+[330/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_ubo_vec4.c.o
+[331/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_uniforms_to_ubo.c.o
+[332/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_workgroup_size.c.o
+[333/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_vec3_to_vec4.c.o
+[334/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_sysvals_to_varyings.c.o
+[335/676] Compiling C object src/compiler/nir/libnir.a.p/nir_metadata.c.o
+[336/676] Compiling C object src/compiler/nir/libnir.a.p/nir_mod_analysis.c.o
+[337/676] Compiling C object src/compiler/nir/libnir.a.p/nir_move_output_stores_to_end.c.o
+[338/676] Compiling C object src/compiler/nir/libnir.a.p/nir_move_vec_src_uses_to_dest.c.o
+[339/676] Compiling C object src/compiler/nir/libnir.a.p/nir_normalize_cubemap_coords.c.o
+[340/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_access.c.o
+[341/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_barriers.c.o
+[342/676] Compiling C object src/compiler/nir/libnir.a.p/nir_normalize_sin_cos.c.o
+[343/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_barycentric.c.o
+[344/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_combine_stores.c.o
+[345/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_call.c.o
+[346/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_comparison_pre.c.o
+[347/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dce.c.o
+[348/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_constant_folding.c.o
+[349/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dead_cf.c.o
+[350/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_clip_cull_const.c.o
+[351/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_copy_propagate.c.o
+[352/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_dead_write_vars.c.o
+[353/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_find_array_copies.c.o
+[354/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_fp_math_ctrl.c.o
+[355/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_frag_coord_to_pixel_coord.c.o
+[356/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_fragdepth.c.o
+[357/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_gcm.c.o
+[358/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_if.c.o
+[359/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_licm.c.o
+[360/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_cse.c.o
+[361/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_idiv_const.c.o
+[362/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_intrinsics.c.o
+[363/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_load_skip_helpers.c.o
+[364/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_copy_prop_vars.c.o
+[365/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_large_constants.c.o
+[366/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_load_store_vectorize.c.o
+[367/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_loop.c.o
+[368/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_loop_unroll.c.o
+[369/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move.c.o
+[370/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_memcpy.c.o
+[371/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_mqsad.c.o
+[372/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_non_uniform_access.c.o
+[373/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move_discards_to_top.c.o
+[374/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_move_to_top.c.o
+[375/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_offsets.c.o
+[376/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_phi_precision.c.o
+[377/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_preamble.c.o
+[378/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_peephole_select.c.o
+[379/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_reassociate.c.o
+[380/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_reassociate_bfi.c.o
+[381/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_phi_to_bool.c.o
+[382/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_ray_queries.c.o
+[383/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_remove_phis.c.o
+[384/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_rematerialize_compares.c.o
+[385/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_scalar_array_vars_to_vec.c.o
+[386/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shared_vars_to_subgroup.c.o
+[387/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shrink_vectors.c.o
+[388/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_sink.c.o
+[389/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_shrink_stores.c.o
+[390/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uadd_carry.c.o
+[391/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_undef.c.o
+[392/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uniform_atomics.c.o
+[393/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uniform_subgroup.c.o
+[394/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_uub.c.o
+[395/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize_io_vars.c.o
+[396/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize_io.c.o
+[397/676] Compiling C object src/compiler/nir/libnir.a.p/nir_passthrough_tcs.c.o
+[398/676] Compiling C object src/compiler/nir/libnir.a.p/nir_passthrough_gs.c.o
+[399/676] Compiling C object src/compiler/nir/libnir.a.p/nir_phi_builder.c.o
+[400/676] Compiling C object src/compiler/nir/libnir.a.p/nir_print.c.o
+[401/676] Compiling C object src/compiler/nir/libnir.a.p/nir_propagate_invariant.c.o
+[402/676] Compiling C object src/compiler/nir/libnir.a.p/nir_range_analysis.c.o
+[403/676] Compiling C object src/compiler/nir/libnir.a.p/nir_recompute_io_bases.c.o
+[404/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_vectorize.c.o
+[405/676] Compiling C object src/compiler/nir/libnir.a.p/nir_opt_varyings.c.o
+[406/676] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_dead_variables.c.o
+[407/676] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_outputs.c.o
+[408/676] Compiling C object src/compiler/nir/libnir.a.p/nir_remove_tex_shadow.c.o
+[409/676] Compiling C object src/compiler/nir/libnir.a.p/nir_repair_ssa.c.o
+[410/676] Generating src/freedreno/ir3/ir3_parser.[ch] with a custom command
+[411/676] Compiling C object src/compiler/nir/libnir.a.p/nir_scale_fdiv.c.o
+[412/676] Compiling C object src/compiler/nir/libnir.a.p/nir_serialize.c.o
+[413/676] Compiling C object src/compiler/nir/libnir.a.p/nir_search.c.o
+[414/676] Compiling C object src/compiler/nir/libnir.a.p/nir_separate_merged_clip_cull_io.c.o
+[415/676] Compiling C object src/compiler/nir/libnir.a.p/nir_shader_bisect.c.o
+[416/676] Compiling C object src/compiler/nir/libnir.a.p/nir_split_64bit_vec3_and_vec4.c.o
+[417/676] Compiling C object src/compiler/nir/libnir.a.p/nir_split_conversions.c.o
+[418/676] Compiling C object src/compiler/nir/libnir.a.p/nir_schedule.c.o
+[419/676] Compiling C object src/compiler/nir/libnir.a.p/nir_split_vars.c.o
+[420/676] Compiling C object src/compiler/nir/libnir.a.p/nir_to_lcssa.c.o
+[421/676] Compiling C object src/compiler/nir/libnir.a.p/nir_trivialize_registers.c.o
+[422/676] Compiling C object src/compiler/nir/libnir.a.p/nir_use_dominance.c.o
+[423/676] Compiling C object src/compiler/nir/libnir.a.p/nir_split_var_copies.c.o
+[424/676] Compiling C object src/compiler/nir/libnir.a.p/nir_sweep.c.o
+[425/676] Compiling C object src/compiler/nir/libnir.a.p/nir_validate.c.o
+[426/676] Compiling C object src/compiler/nir/libnir.a.p/nir_worklist.c.o
+[427/676] Compiling C object src/compiler/nir/libnir.a.p/nir_split_per_member_structs.c.o
+[428/676] Compiling C object src/compiler/nir/libnir.a.p/nir_unlower_io_to_vars.c.o
+[429/676] Compiling C object src/compiler/spirv/libvtn.a.p/meson-generated_.._spirv_info.c.o
+[430/676] Compiling C object src/compiler/nir/libnir.a.p/nir_lower_atomics.c.o
+[431/676] Compiling C object src/compiler/spirv/libvtn.a.p/meson-generated_.._vtn_gather_types.c.o
+[432/676] Compiling C object src/compiler/spirv/libvtn.a.p/gl_spirv.c.o
+[433/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_amd.c.o
+[434/676] Compiling C object src/compiler/spirv/libvtn.a.p/spirv_to_nir.c.o
+[435/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_alu.c.o
+[436/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_cfg.c.o
+[437/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_cmat.c.o
+[438/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_opencl.c.o
+[439/676] Compiling C object src/compiler/isaspec/libisaspec.a.p/isaspec.c.o
+[440/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_debug.c.o
+[441/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_structured_cfg.c.o
+[442/676] Compiling C object src/vulkan/util/libvulkan_util.a.p/meson-generated_.._vk_dispatch_table.c.o
+[443/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_subgroup.c.o
+[444/676] Compiling C object src/vulkan/util/libvulkan_util.a.p/meson-generated_.._vk_extensions.c.o
+[445/676] Compiling C object src/vulkan/util/libvulkan_util.a.p/meson-generated_.._vk_enum_to_str.c.o
+[446/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_variables.c.o
+[447/676] Compiling C object src/vulkan/util/libvulkan_util.a.p/vk_alloc.c.o
+[448/676] Compiling C object src/freedreno/common/libfreedreno_common.a.p/freedreno_uuid.c.o
+[449/676] Compiling C object src/vulkan/util/libvulkan_util.a.p/vk_format.c.o
+[450/676] Compiling C object src/vulkan/util/libvulkan_util.a.p/vk_util.c.o
+[451/676] Compiling C object src/freedreno/common/libfreedreno_common.a.p/freedreno_rd_output.c.o
+[452/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_glsl450.c.o
+[453/676] Compiling C object src/compiler/spirv/libvtn.a.p/vtn_constants.c.o
+[454/676] Compiling C object src/freedreno/isa/libir3decode.a.p/meson-generated_.._ir3-isa.c.o
+[455/676] Compiling C object src/freedreno/common/libfreedreno_common.a.p/freedreno_dev_info.c.o
+[456/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_trig.c.o
+[457/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/disasm-a3xx.c.o
+[458/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_triop_bitwise.c.o
+[459/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3.c.o
+[460/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_branch_and_or_not.c.o
+[461/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_parser.c.o
+[462/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_a4xx.c.o
+[463/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_lexer.c.o
+[464/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_a6xx.c.o
+[465/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_alias.c.o
+[466/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_array_to_ssa.c.o
+[467/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/meson-generated_.._ir3_nir_imul.c.o
+[468/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_assembler.c.o
+[469/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_compiler_nir.c.o
+[470/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cse.c.o
+[471/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cf.c.o
+[472/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_cp.c.o
+[473/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_dce.c.o
+[474/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_delay.c.o
+[475/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_context.c.o
+[476/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_legalize_relative.c.o
+[477/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_dominance.c.o
+[478/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_legalize.c.o
+[479/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_liveness.c.o
+[480/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_compiler.c.o
+[481/676] Compiling C++ object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_disk_cache.cpp.o
+[482/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_image.c.o
+[483/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_copies_validate.c.o
+[484/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_parallelcopy.c.o
+[485/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_shared_phi.c.o
+[486/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_spill.c.o
+[487/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_lower_subgroups.c.o
+[488/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir.c.o
+[489/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_merge_regs.c.o
+[490/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_analyze_ubo_ranges.c.o
+[491/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_64b.c.o
+[492/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_load_barycentric_at_offset.c.o
+[493/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_push_consts_to_preamble.c.o
+[494/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_driver_params_to_ubo.c.o
+[495/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_io_offsets.c.o
+[496/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_tess.c.o
+[497/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_layer_id.c.o
+[498/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_opt_predicates.c.o
+[499/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_load_sample_pos.c.o
+[500/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_shading_rate.c.o
+[501/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_lower_tex_prefetch.c.o
+[502/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_nir_opt_preamble.c.o
+[503/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_postsched.c.o
+[504/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_preamble.c.o
+[505/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_print.c.o
+[506/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra.c.o
+[507/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra_predicates.c.o
+[508/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_ra_validate.c.o
+[509/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_reconvergence.c.o
+[510/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_remove_unreachable.c.o
+[511/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_rpt.c.o
+[512/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shader_bisect.c.o
+[513/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_sched.c.o
+[514/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_spill.c.o
+[515/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shader.c.o
+[516/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shared_ra.c.o
+[517/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_validate.c.o
+[518/676] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd5_layout.c.o
+[519/676] Compiling C object src/freedreno/ir3/libfreedreno_ir3.a.p/ir3_shared_folding.c.o
+[520/676] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_format_table.c.o
+[521/676] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_layout.c.o
+[522/676] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/freedreno_lrz_layout.c.o
+[523/676] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd2_perfcntr.c.o
+[524/676] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd6_perfcntr.c.o
+[525/676] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/freedreno_perfcntr.c.o
+[526/676] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd7_perfcntr.c.o
+[527/676] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/freedreno_dt.c.o
+[528/676] Compiling C++ object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_tiled_memcpy.cc.o
+[529/676] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd8_perfcntr.c.o
+[530/676] Compiling C object src/freedreno/perfcntrs/libfreedreno_perfcntrs.a.p/fd5_perfcntr.c.o
+[531/676] Compiling C object src/freedreno/fdl/libfreedreno_layout.a.p/freedreno_layout.c.o
+[532/676] Compiling C++ object src/freedreno/fdl/libfreedreno_layout.a.p/fd6_view.cc.o
+[533/676] Linking static target src/c11/impl/libmesa_util_c11.a
+[534/676] Linking static target src/util/libmesa_util_simd.a
+[535/676] Linking static target src/util/libxmlconfig.a
+[536/676] Linking static target src/util/blake3/libblake3.a
+[537/676] Linking static target src/compiler/libcompiler.a
+[538/676] Linking static target src/compiler/spirv/libvtn.a
+[539/676] Linking static target src/util/libmesa_util.a
+[540/676] Linking static target src/compiler/isaspec/libisaspec.a
+[541/676] Linking static target src/vulkan/util/libvulkan_util.a
+[542/676] Linking static target src/freedreno/isa/libir3decode.a
+[543/676] Linking static target src/freedreno/common/libfreedreno_common.a
+[544/676] Linking static target src/freedreno/ir3/libfreedreno_ir3.a
+[545/676] Linking static target src/freedreno/perfcntrs/libfreedreno_perfcntrs.a
+[546/676] Linking static target src/freedreno/fdl/libfreedreno_layout.a
+[547/676] Generating src/freedreno/vulkan/bvh/copy.spv.h with a custom command
+[548/676] Generating src/freedreno/vulkan/float32_spv.h with a custom command
+[549/676] Generating src/freedreno/vulkan/tu_tracepoints.[ch] with a custom command
+[550/676] Generating src/freedreno/vulkan/tu_drirc with a custom command
+[551/676] Generating src/freedreno/vulkan/float64_spv.h with a custom command
+[552/676] Generating src/freedreno/vulkan/bvh/encode.spv.h with a custom command
+[553/676] Generating src/freedreno/vulkan/bvh/header.spv.h with a custom command
+[554/676] Generating src/freedreno/vulkan/tu_entrypoints with a custom command
+[555/676] Generating src/freedreno/isa/encode.h with a custom command
+[556/676] Compiling C object src/freedreno/isa/libir3encode.a.p/encode.c.o
+[557/676] Linking static target src/freedreno/isa/libir3encode.a
+[558/676] Generating src/vulkan/runtime/vk_format_info with a custom command
+[559/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_synchronization_helpers.c.o
+[560/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_format_info.c.o
+[561/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_blend.c.o
+[562/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_dispatch_trampolines.c.o
+[563/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/rmv_vk_rmv_common.c.o
+[564/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/rmv_vk_rmv_exporter.c.o
+[565/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_cmd_enqueue_entrypoints.c.o
+[566/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_cmd_queue.c.o
+[567/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_common_entrypoints.c.o
+[568/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_physical_device_features.c.o
+[569/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_physical_device_properties.c.o
+[570/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/meson-generated_.._vk_physical_device_spirv_caps.c.o
+[571/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_app_workarounds.c.o
+[572/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_buffer.c.o
+[573/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_buffer_view.c.o
+[574/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_cmd_copy.c.o
+[575/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_cmd_enqueue.c.o
+[576/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_command_buffer.c.o
+[577/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_command_pool.c.o
+[578/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_debug_report.c.o
+[579/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_debug_utils.c.o
+[580/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_descriptor_set_layout.c.o
+[581/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_deferred_operation.c.o
+[582/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_descriptors.c.o
+[583/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_descriptor_update_template.c.o
+[584/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_device.c.o
+[585/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_device_generated_commands.c.o
+[586/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_fence.c.o
+[587/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_device_memory.c.o
+[588/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_framebuffer.c.o
+[589/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_graphics_state.c.o
+[590/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_memory.c.o
+[591/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_image.c.o
+[592/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_meta_object_list.c.o
+[593/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_pipeline_layout.c.o
+[594/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_object.c.o
+[595/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_log.c.o
+[596/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_physical_device.c.o
+[597/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_standard_sample_locations.c.o
+[598/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_queue.c.o
+[599/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_query_pool.c.o
+[600/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync.c.o
+[601/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_frame_pacer.c.o
+[602/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sampler.c.o
+[603/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_semaphore.c.o
+[604/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync_dummy.c.o
+[605/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync_binary.c.o
+[606/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_synchronization.c.o
+[607/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_sync_timeline.c.o
+[608/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_ycbcr_conversion.c.o
+[609/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_video.c.o
+[610/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta.c.o
+[611/676] Compiling C object src/vulkan/runtime/libvulkan_lite_runtime.a.p/vk_render_pass.c.o
+[612/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_copy_fill_update.c.o
+[613/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_draw_rects.c.o
+[614/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_clear.c.o
+[615/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_nir.c.o
+[616/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_meta_blit_resolve.c.o
+[617/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_pipeline_cache.c.o
+[618/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_shader_module.c.o
+[619/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_nir_convert_ycbcr.c.o
+[620/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_nir_lower_descriptor_heaps.c.o
+[621/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_pipeline.c.o
+[622/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_shader.c.o
+[623/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_texcompress_etc2.c.o
+[624/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_acceleration_structure.c.o
+[625/676] Compiling C object src/vulkan/runtime/libvulkan_instance.a.p/vk_instance.c.o
+[626/676] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common.c.o
+[627/676] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common_headless.c.o
+[628/676] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/meson-generated_.._wsi_common_entrypoints.c.o
+[629/676] Compiling C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common_metal.c.o
+[630/676] Compiling C object src/vulkan/runtime/libvulkan_runtime.a.p/vk_texcompress_astc.c.o
+[631/676] Compiling Objective-C object src/vulkan/wsi/libvulkan_wsi.a.p/wsi_common_metal_layer.m.o
+[632/676] Linking static target src/vulkan/runtime/libvulkan_lite_runtime.a
+[633/676] Linking static target src/vulkan/runtime/libvulkan_instance.a
+[634/676] Linking static target src/vulkan/runtime/libvulkan_runtime.a
+[635/676] Linking static target src/vulkan/wsi/libvulkan_wsi.a
+[636/676] Compiling C object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/meson-generated_.._tu_drirc.c.o
+[637/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/meson-generated_.._tu_entrypoints.cc.o
+[638/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_buffer.cc.o
+[639/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/meson-generated_.._tu_tracepoints.cc.o
+[640/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_cs_breadcrumbs.cc.o
+[641/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_descriptor_set.cc.o
+[642/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_event.cc.o
+[643/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_buffer_view.cc.o
+[644/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_dynamic_rendering.cc.o
+[645/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/layers_tu_rmv_layer.cc.o
+[646/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_autotune.cc.o
+[647/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_image.cc.o
+[648/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_clear_blit.cc.o
+[649/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_cmd_buffer.cc.o
+[650/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_knl.cc.o
+[651/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_acceleration_structure.cc.o
+[652/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_formats.cc.o
+[653/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_nir_lower_demote_samples.cc.o
+[654/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_nir_lower_ray_query.cc.o
+[655/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_suballoc.cc.o
+[656/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_lrz.cc.o
+[657/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_pass.cc.o
+[658/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_queue.cc.o
+[659/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_rmv.cc.o
+[660/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_nir_lower_multiview.cc.o
+[661/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_query_pool.cc.o
+[662/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_tile_config.cc.o
+[663/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_pipeline.cc.o
+[664/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_subsampled_image.cc.o
+[665/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_shader.cc.o
+[666/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_util.cc.o
+[667/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_sampler.cc.o
+[668/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_wsi.cc.o
+[669/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_builtin_cache.cc.o
+[670/676] Generating src/compiler/nir/nir_opt_algebraic with a custom command
+[671/676] Compiling C object src/compiler/nir/libnir.a.p/meson-generated_.._nir_opt_algebraic.c.o
+[672/676] Linking static target src/compiler/nir/libnir.a
+[673/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_cs.cc.o
+[674/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_device.cc.o
+[675/676] Compiling C++ object src/freedreno/vulkan/libvulkan_freedreno.dylib.p/tu_knl_darwin.cc.o
+[676/676] Linking target src/freedreno/vulkan/libvulkan_freedreno.dylib
+/build/turnip/libvulkan_freedreno.dylib: 5667 weak flat imports bound to the image itself (1 ordinals); 0 flat imports left (a strong import shares their ordinal); 1 page hashes recomputed
+/build/turnip/libvulkan_freedreno.dylib
+Setting up a new Darling prefix at /home/builder/.darling
+Warning: failed to increase FD rlimit: Operation not permitted
+signing /build/graphics/tmpl3_3mzp3/assembled/NativeAdrenoMetal.bundle to /build/graphics/tmpl3_3mzp3/NativeAdrenoMetal.bundle
+signing bundle at /build/graphics/tmpl3_3mzp3/assembled/NativeAdrenoMetal.bundle
+signing bundle at /build/graphics/tmpl3_3mzp3/assembled/NativeAdrenoMetal.bundle into /build/graphics/tmpl3_3mzp3/NativeAdrenoMetal.bundle
+signing Mach-O file Contents/MacOS/libvulkan_freedreno.dylib
+signing main executable Contents/MacOS/NativeAdrenoMetal
+unshare: write failed /proc/self/uid_map: Operation not permitted
+Traceback (most recent call last):
+  File "/root/onepluspad-2pro-v0.9.1/src/image/build_volumes.py", line 278, in <module>
+    main()
+    ~~~~^^
+  File "/root/onepluspad-2pro-v0.9.1/src/image/build_volumes.py", line 251, in main
+    layout = system(tools, disk, args.size_mib << 20, image, recipe, args.cryptex_in_system)
+  File "/root/onepluspad-2pro-v0.9.1/src/image/build_volumes.py", line 192, in system
+    layout = system_disk.assemble(image('OS'), disk, size, UUID, tools.mkapfs())
+  File "/root/onepluspad-2pro-v0.9.1/src/image/system_disk.py", line 134, in assemble
+    isc_container(tools, mkapfs, isc_path, uuids)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/image/system_disk.py", line 112, in isc_container
+    tools.subprocess.run(['unshare', '-r', str(mkapfs), '-L', 'xART', '-u', uuids['xART'], str(path)], check=True,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         stdout=tools.subprocess.DEVNULL)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['unshare', '-r', '/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/tools/apfsprogs-1bd1c1c2/mkapfs/mkapfs', '-L', 'xART', '-u', 'BEAD0774-B5B1-4340-AA3E-281CFF2E0EF1', '/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/tmpyirzrx9x/tmptaw0wjcc/isc.img']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1919, in <module>
+    main()
+    ~~~~^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1799, in main
+    _dispatch(args, output, inputs, mode, data_size, memory_map)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1860, in _dispatch
+    work = module['build'](output, inputs, args.recipe, data_size, development=args.development,
+                           cryptex_in_system=args.cryptex_in_system)
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build-support/desktop.py", line 409, in build
+    volumes['build'](directory, inputs, profile, size, digests=digests, root_identity=root_identity,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     cryptex_in_system=cryptex_in_system)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build-support/volumes.py", line 205, in build
+    run_volume('Disk', ['--size-mib', str(size), *(['--cryptex-in-system'] if cryptex_in_system else [])])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build-support/volumes.py", line 190, in run_volume
+    subprocess.run(command, check=True, env=env)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', PosixPath('/root/onepluspad-2pro-v0.9.1/src/image/build_volumes.py'), 'Disk', PosixPath('/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/apple/26C5035r'), PosixPath('/root/onepluspad-2pro-v0.9.1/output/desktop/volumes'), '--recipe', PosixPath('/root/onepluspad-2pro-v0.9.1/output/desktop/desktop.toml'), '--size-mib', '453578']' returned non-zero exit status 1.
+==> 2026-12-13 16:08:41 phase 1 exit 1; restoring ownership
+ownership restored to root
+==> 2026-12-13 16:08:48 phase 2: desktop as root
+/dev/nvme0n1p2  116G   53G   58G   48% /
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.4.0-10ubuntu1.1) 13.4.0
+Skipping BTF generation for apfs.ko due to unavailability of vmlinux
+volume 1 'Hardware' role H uuid 309C890D-A9BD-4465-9741-9826BB6C3C70 oid 0x464: blocks apsb 1021, omap 1022, omap-tree 1066, extentref 1067, snap-meta 1068, fs-tree 1069
+1 volumes added, 13 blocks written
+internal pool: 327 blocks at 3537993 -> 10695 at 3538944, chunk-info blocks [3538102, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None] -> [3539053, 3539272, 3539273, 3539274, 3539275, 3539276, 3539277, 3539278, 3539279, 3539280, 3539281, 3539282, 3539283, 3539284, 3539285, 3539286, 3539287, 3539288, 3539289, 3539290, 3539291, 3539292, 3539293, 3539294, 3539295, 3539296, 3539297, 3539298, 3539299], 2 free-queue keys moved
+container xid 690: 3538432 -> 115853312 blocks, 108 -> 3536 chunks, +112314880 free, max volumes 100, changed blocks [0, 3529023, 3529025, 3538323, 3538417, 3538944, 3538945, 3538946, 3538947, 3538948, 3538949, 3538950, 3538951, 3538952, 3538953, 3538954, 3538955, 3538956, 3538957, 3538958, 3538959, 3538960, 3538961, 3538962, 3538963, 3538964, 3538965, 3538966, 3538967, 3538968, 3538969, 3538970, 3538971, 3538972, 3538973, 3538974, 3538975, 3538976, 3538977, 3538978, 3538979, 3538980, 3538981, 3538982, 3538983, 3538984, 3538985, 3538986, 3538987, 3538988, 3538989, 3538990, 3538991, 3538992, 3538993, 3538994, 3538995, 3538996, 3538997, 3538998, 3538999, 3539000, 3539001, 3539002, 3539003, 3539004, 3539005, 3539006, 3539007, 3539008, 3539009, 3539010, 3539011, 3539012, 3539013, 3539014, 3539015, 3539016, 3539017, 3539018, 3539019, 3539020, 3539021, 3539022, 3539023, 3539024, 3539025, 3539026, 3539027, 3539028, 3539029, 3539030, 3539031, 3539032, 3539033, 3539034, 3539035, 3539036, 3539037, 3539038, 3539039, 3539040, 3539041, 3539042, 3539043, 3539044, 3539045, 3539046, 3539047, 3539048, 3539049, 3539050, 3539051, 3539052, 3539053, 3539054, 3539055, 3539056, 3539057, 3539058, 3539059, 3539060, 3539061, 3539062, 3539063, 3539064, 3539065, 3539066, 3539067, 3539068, 3539069, 3539070, 3539071, 3539072, 3539073, 3539074, 3539075, 3539076, 3539077, 3539078, 3539079, 3539080, 3539081, 3539082, 3539083, 3539084, 3539085, 3539086, 3539087, 3539088, 3539089, 3539090, 3539091, 3539092, 3539093, 3539094, 3539095, 3539096, 3539097, 3539098, 3539099, 3539100, 3539101, 3539102, 3539103, 3539104, 3539105, 3539106, 3539107, 3539108, 3539109, 3539110, 3539111, 3539112, 3539113, 3539114, 3539115, 3539116, 3539117, 3539118, 3539119, 3539120, 3539121, 3539122, 3539123, 3539124, 3539125, 3539126, 3539127, 3539128, 3539129, 3539130, 3539131, 3539132, 3539133, 3539134, 3539135, 3539136, 3539137, 3539138, 3539139, 3539140, 3539141, 3539142, 3539143, 3539144, 3539145, 3539146, 3539147, 3539148, 3539149, 3539150, 3539151, 3539152, 3539153, 3539154, 3539155, 3539156, 3539157, 3539158, 3539159, 3539160, 3539161, 3539162, 3539163, 3539164, 3539165, 3539166, 3539167, 3539168, 3539169, 3539170, 3539171, 3539172, 3539173, 3539174, 3539175, 3539176, 3539177, 3539178, 3539179, 3539180, 3539181, 3539182, 3539183, 3539184, 3539185, 3539186, 3539187, 3539188, 3539189, 3539190, 3539191, 3539192, 3539193, 3539194, 3539195, 3539196, 3539197, 3539198, 3539199, 3539200, 3539201, 3539202, 3539203, 3539204, 3539205, 3539206, 3539207, 3539208, 3539209, 3539210, 3539211, 3539212, 3539213, 3539214, 3539215, 3539216, 3539217, 3539218, 3539219, 3539220, 3539221, 3539222, 3539223, 3539224, 3539225, 3539226, 3539227, 3539228, 3539229, 3539230, 3539231, 3539232, 3539233, 3539234, 3539235, 3539236, 3539237, 3539238, 3539239, 3539240, 3539241, 3539242, 3539243, 3539244, 3539245, 3539246, 3539247, 3539248, 3539249, 3539250, 3539251, 3539252, 3539253, 3539254, 3539255, 3539256, 3539257, 3539258, 3539259, 3539260, 3539261, 3539262, 3539263, 3539264, 3539265, 3539266, 3539267, 3539268, 3539269, 3539270, 3539271, 3539272, 3539273, 3539274, 3539275, 3539276, 3539277, 3539278, 3539279, 3539280, 3539281, 3539282, 3539283, 3539284, 3539285, 3539286, 3539287, 3539288, 3539289, 3539290, 3539291, 3539292, 3539293, 3539294, 3539295, 3539296, 3539297, 3539298, 3539299]
+volume 1 'Data' role D uuid 8748FE31-7E7F-4BFA-A7E2-7A4F5E14D0F6 oid 0xc2fd: blocks apsb 107203, omap 107215, omap-tree 107217, extentref 107218, snap-meta 107223, fs-tree 107226
+volume 2 'Preboot' role B uuid 0BAB6062-B9B4-4F63-BA6D-B774C1509568 oid 0xc2ff: blocks apsb 107227, omap 107228, omap-tree 107229, extentref 107230, snap-meta 107231, fs-tree 107234
+volume 3 'VM' role V uuid 94D9A681-30FD-4E05-A25B-CCC880E223F4 oid 0xc301: blocks apsb 107235, omap 107236, omap-tree 107237, extentref 107238, snap-meta 107239, fs-tree 107240
+3 volumes added, 381 blocks written
+helper cryptex: disk.img 141-22106-021.dmg(ro) 141-22145-021.dmg(ro)
+helper preferences: 141-22233-021.dmg(ro) originals.tar
+helper Data: disk.img 141-22233-021.dmg(ro) overlay.tar(ro)
+helper Data-verify: disk.img(ro) overlay.tar(ro)
+helper apfsck: disk.img(ro) disk.img(ro)
+isc volume 0 'xART' role 0x100 uuid BEAD0774-B5B1-4340-AA3E-281CFF2E0EF1 group 00000000-0000-0000-0000-000000000000 features 0x2
+isc volume 1 'Hardware' role 0x140 uuid 309C890D-A9BD-4465-9741-9826BB6C3C70 group 00000000-0000-0000-0000-000000000000 features 0x2
+main volume 0 'Macintosh HD' role 0x1 uuid 84581E99-85BE-4957-AC53-2947E887B3E4 group 8748FE31-7E7F-4BFA-A7E2-7A4F5E14D0F6 features 0x12
+main volume 1 'Data' role 0x40 uuid 8748FE31-7E7F-4BFA-A7E2-7A4F5E14D0F6 group 8748FE31-7E7F-4BFA-A7E2-7A4F5E14D0F6 features 0x12
+main volume 2 'Preboot' role 0x10 uuid 0BAB6062-B9B4-4F63-BA6D-B774C1509568 group 00000000-0000-0000-0000-000000000000 features 0x2
+main volume 3 'VM' role 0x8 uuid 94D9A681-30FD-4E05-A25B-CCC880E223F4 group 00000000-0000-0000-0000-000000000000 features 0x2
+helper Project: project.img overlay.tar(ro)
+helper Project-verify: project.img(ro) overlay.tar(ro)
+{'bytes': 105906176, 'sha256': '8ab41d9d4c8c93ce555a36912e3b2f60c0d5a9c4225100c70e91e44ea412105c', 'encoded_bytes': 51713472, 'encoded_sha256': '2be02065b402fbb1634ca4aafcea64c43cd23fe02a336adc21e1619124f0074f', 'packed': True}
+/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/disk.img
+/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/scratch-disk.img
+/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/apple.trustcache
+/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/scratch-project.img
+helper macho-inventory: disk.img(ro) disk.img(ro) disk.img(ro) scan-project.img(ro) OS.inventory Preboot.inventory Data.inventory Project.inventory
+kernelcache.release.vma2: 22 MiB from 26A434
+kernelcache.release.vma2: ok, 5.5 MB/s, sha256 a18374a448e74e2582e643385170fe238c55d5db50502479164d099f42625b7d
+kernelcache.release.mac17j: 31 MiB from 26C5035r
+kernelcache.release.mac17j: ok, 7.4 MB/s, sha256 66bbe2fa3edfae6fe7b479ce78a7e3935ea29ae2f155e0f4ef45cd5b03594720
+make: Entering directory '/build/driver-inputs/lzfse'
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzvn_encode_base.c -o build/obj/lzvn_encode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_encode.c -o build/obj/lzfse_encode.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_decode.c -o build/obj/lzfse_decode.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_encode_base.c -o build/obj/lzfse_encode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_decode_base.c -o build/obj/lzfse_decode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzvn_decode_base.c -o build/obj/lzvn_decode_base.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_fse.c -o build/obj/lzfse_fse.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -c src/lzfse_main.c -o build/obj/lzfse_main.o
+ld -r -o ./build/obj/liblzfse_master.o ./build/obj/lzfse_encode.o  ./build/obj/lzfse_decode.o ./build/obj/lzfse_encode_base.o ./build/obj/lzfse_decode_base.o ./build/obj/lzvn_encode_base.o ./build/obj/lzvn_decode_base.o ./build/obj/lzfse_fse.o
+ar rvs build/bin/liblzfse.a ./build/obj/liblzfse_master.o
+ar: creating build/bin/liblzfse.a
+a - ./build/obj/liblzfse_master.o
+cc -Os -Wall -Wno-unknown-pragmas -Wno-unused-variable -DNDEBUG -D_POSIX_C_SOURCE -std=c99 -fvisibility=hidden -o build/bin/lzfse ./build/obj/lzfse_main.o ./build/bin/liblzfse.a
+make: Leaving directory '/build/driver-inputs/lzfse'
+/build/driver-inputs/display_reference.bin: 81444864 bytes, filetype 12 (MH_FILESET), sha256 ca55ea8c4c86170e870380ae5501b8b43adb2d2d3db28be4531b3040653be203
+/build/driver-inputs/desktop_collection.bin: 124518400 bytes, filetype 12 (MH_FILESET), sha256 d1003b5143ffd88439b4d45b6017f587171cfe6855660bed05370a2ea5db9fe9
+size IOMobileFramebuffer 144 144
+IOMobileFramebuffer: 379 / 379 slots, 0 differing, instance size 144 / 144: same
+size IOMobileFramebufferLegacy 7640 9120
+IOMobileFramebufferLegacy: 483 / 483 slots, 0 differing, instance size 7640 / 9120: same
+size IOMFBSwapIORequest 3400 4056
+IOMFBSwapIORequest: 40 / 40 slots, 0 differing, instance size 3400 / 4056: same
+/build/native-kexts/include/IOMobileFramebufferABI.h: IOMobileFramebuffer 107 + IOMobileFramebufferLegacy 202 virtual methods, instance sizes {'IOMobileFramebuffer': 144, 'IOMobileFramebufferLegacy': 7640}, 34 types
+ErhaiBootMailbox: 2 object(s) in /build/native-kexts/ErhaiBootMailbox
+coalesce-weak: 16 symbols coalesced over 55 objects -> /build/native-kexts/PianoA830/coalesced/objects.json
+xHCI ABI: desktop_collection.bin: 427 slots and instance size 0xf88 as abi-26C5035r-mac17j.json records them
+xHCI ABI: /build/native-kexts/PianoXhciHost/OriginalUsbXhciABI.h (427 slots, instance size 0xf88, 155 private declarations)
+xHCI ABI: /build/native-kexts/PianoXhciHost/xhci-thunks.S (173 thunk(s) binding 173 inherited slots to the collection's symbols)
+xHCI ABI: PianoXhciHost.o: 427 slots, 250 bound to the collection by name, 173 through a checked thunk, ours exactly [292, 419, 421]; every entry IA + address-diversified with the collection's diversity; 1 slot(s) of the kernel itself hold our kernel's entry: 16 (__ZN15OSMetaClassBase25_RESERVEDOSMetaClassBase3Ev for __ZN15OSMetaClassBase8DispatchE5IORPC)
+xHCI ABI: desktop_collection.bin: 448 imports resolve in the collection, each to the address the ABI data records
+Sm8750Torch: 2 object(s) in /build/native-kexts/Sm8750Torch
+Sm8750Dp: 2 object(s) in /build/native-kexts/Sm8750Dp
+Sm8750Camera: compiled arm64e objects and KC descriptor
+ARMPlatformStandIn: 8 object(s) in /build/native-kexts/ARMPlatformStandIn
+NativeUfs: 2 object(s) in /build/persistent-kexts/NativeUfs
+NativeRamBlock: 2 object(s) in /build/native-kexts/NativeRamBlock
+SoftwareAES: 2 object(s) in /build/native-kexts/SoftwareAES
+PianoA830: 55 object(s) in /build/native-kexts/PianoA830
+PianoDwc3: 3 object(s) in /build/native-kexts/PianoDwc3
+PianoUsbHost: 2 object(s) in /build/native-kexts/PianoUsbHost
+PianoXhciHost: 1 object(s) in /build/native-kexts/PianoXhciHost
+ErhaiBacklight: 2 object(s) in /build/native-kexts/ErhaiBacklight
+PianoDpu: 4 object(s) in /build/native-kexts/PianoDpu
+NativeGopDisplay: 2 object(s) in /build/native-kexts/NativeGopDisplay
+ErhaiTouch: 2 object(s) in /build/native-kexts/ErhaiTouch
+PianoInput: 2 object(s) in /build/native-kexts/PianoInput
+Sm8750Thermal: 2 object(s) in /build/native-kexts/Sm8750Thermal
+PianoPolicy: 2 object(s) in /build/native-kexts/PianoPolicy
+Sm8750Video: 7 object(s) in /build/native-kexts/Sm8750Video
+PianoSensors: 17 object(s) in /build/native-kexts/PianoSensors
+Sm8750Bluetooth: 5 object(s) in /build/native-kexts/Sm8750Bluetooth
+PianoWifi: 5 object(s) in /build/native-kexts/PianoWifi
+PianoWifiEthernet: 2 object(s) in /build/native-kexts/PianoWifiEthernet
+ErhaiKeyboard: 5 object(s) in /build/native-kexts/ErhaiKeyboard
+ErhaiAdsp: 15 object(s) in /build/native-kexts/ErhaiAdsp
+ErhaiAudio: 12 object(s) in /build/native-kexts/ErhaiAudio
+ErhaiAudioOutput: 3 object(s) in /build/native-kexts/ErhaiAudioOutput
+ErhaiPower: 5 object(s) in /build/native-kexts/ErhaiPower
+ErhaiPump: 2 object(s) in /build/native-kexts/ErhaiPump
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+Note: switching to '854aac22da246ae8ddacf253e19ad9b04c37d2dd'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Bluetooth codeless interface: normalized sentinel; input unchanged
+80 kexts may be kept
+__TEXT                 0x4000-   0x9c000 ours   0x88000 ok
+__DATA_CONST         0xdc0000-  0xf28000 ours  0x158000 ok
+__LASTDATA_CONST     0xf38000-  0xf3c000 ours    0x4000 ok
+__TEXT_EXEC         0x4a04000- 0x549c000 ours  0xa88000 ok
+__KLD               0x549c000- 0x54a0000 ours    0x4000 ok
+__LAST              0x54ac000- 0x54ac000 ours       0x0 ok
+__KLDDATA           0x5898000- 0x58a0000 ours    0x8000 ok
+__DATA              0x58a0000- 0x5a20000 ours  0x170000 ok
+__BOOTDATA          0x5a20000- 0x5b04000 ours   0xd4000 ok
+kc-build27: DATA_CONST_START=0xdc0000 DATA_START=0x5898000; kext __DATA from 0x5b1c000
+/build/tmpx46i6iex/collection.compact.bin: 0x6bdc000 bytes (was 0x7e8c000); __LINKEDIT 0x2150000 -> 0xea0000; 81 symbol tables checked
+com.apple.filesystems.smbfs: code 0xfffffe000b9c4f00-0xfffffe000ba4b5ec moved to 0xfffffe000b19cf00, out of the kernel's
+com.apple.kext.triggers: code 0xfffffe000ba55550-0xfffffe000ba58224 moved to 0xfffffe000b3ed550, out of the kernel's
+Bluetooth stack: real Family retained, singleton gated, imported hardware personalities inert
+Magic Trackpad USB macOS Event Driver - TopCase - 613 and Erhai cover multitouch backed by com.apple.driver.AppleTopCaseHIDEventDriver fileset entry
+111 entries and 453 private segments; all requested bundles present
+/build/kernelcollection-persistent.bin
+fatal: 无法访问 'https://github.com/UniXNU/UniXNU.git/'：Connection timed out after 300005 milliseconds
+Traceback (most recent call last):
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1919, in <module>
+    main()
+    ~~~~^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1799, in main
+    _dispatch(args, output, inputs, mode, data_size, memory_map)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1903, in _dispatch
+    firmware(output, inputs, args.esp, memory_map=memory_map)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1085, in firmware
+    build_firmware(output, inputs, src, esp, board_config, memory_map)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1124, in build_firmware
+    checkout('UniXNU', lock['unixnu'], inputs, unixnu, objects_only=True)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 116, in checkout
+    run(*git, 'fetch', '-q', '--depth=1', 'origin', pin['commit'])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 44, in run
+    subprocess.run([str(a) for a in args], check=True, **kwargs)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/root/onepluspad-2pro-v0.9.1/output/firmware-inputs/unixnu.partial', 'fetch', '-q', '--depth=1', 'origin', '47657585ad2b357de7d544e7bd94057d0cef6c13']' returned non-zero exit status 128.
+Traceback (most recent call last):
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1919, in <module>
+    main()
+    ~~~~^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1799, in main
+    _dispatch(args, output, inputs, mode, data_size, memory_map)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1862, in _dispatch
+    run(sys.executable, __file__, 'boot', '--inputs', inputs, '--output', output, *mode,
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        *(['--esp'] if args.esp else []), *(['--development'] if args.development else []), '--reset-after', args.reset_after,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        *[a for token in args.boot_arg for a in ('--boot-arg', token)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '--memory-map', memory_map, '--data-seed', work / 'scratch-disk.img', '--trust-cache', work / 'graphics.trustcache',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '--project-image', work / 'scratch-project.img')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 44, in run
+    subprocess.run([str(a) for a in args], check=True, **kwargs)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/root/onepluspad-2pro-v0.9.1/src/tools/build', 'boot', '--inputs', '/root/onepluspad-2pro-v0.8.1-HbNOW3IP/inputs', '--output', '/root/onepluspad-2pro-v0.9.1/output', '--persistent-data', '--esp', '--reset-after', '0', '--memory-map', '/root/onepluspad-2pro-v0.8.1-HbNOW3IP/inputs/erhai-memory.json', '--data-seed', '/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/scratch-disk.img', '--trust-cache', '/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/graphics.trustcache', '--project-image', '/root/onepluspad-2pro-v0.9.1/output/desktop/volumes/scratch-project.img']' returned non-zero exit status 1.

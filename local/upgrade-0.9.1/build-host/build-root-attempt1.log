@@ -1,0 +1,95 @@
+==> 2026-12-13 15:46:07 XNU kernel
+/dev/nvme0n1p2  116G   44G   67G   40% /
+.git/rebase-apply/patch:3988: trailing whitespace.
+override HOST_OS_VERSION := 
+.git/rebase-apply/patch:4004: trailing whitespace.
+override SCAN_BUILD := 
+.git/rebase-apply/patch:4005: trailing whitespace.
+override CTFINSERT := 
+.git/rebase-apply/patch:4006: trailing whitespace.
+override CTFCONVERT := 
+.git/rebase-apply/patch:4007: trailing whitespace.
+override CTFMERGE := 
+warning: 已抑制 3 个空白字符错误
+warning: 8 行新增了空白字符误用。
+/root/onepluspad-2pro-v0.9.1/output/builder/out/k27/xnu: ac9718fb1af6 + 142 patches
+warning: 源仓库是浅克隆，忽略 --local
+warning: --local 被忽略
++ make -C /build/builder/out/x12377/refer-AvailabilityVersions install -j18 OBJROOT=/build/builder/out/x12377/build/availability SYMROOT=/build/builder/out/x12377/build/availability DSTROOT=/build/builder/out/x12377/fakeroot CMAKE=/usr/bin/cmake NINJA=/usr/bin/ninja
++ bash /build/builder/k27/x12377/build-kernel.sh
++ cp -a /build/builder/out/x12377/build/xnu/hdrs-dst/. /build/builder/out/x12377/fakeroot
++ bash /build/builder/k27/x12377/build-firehose.sh
+In file included from refer-libdispatch/src/firehose/firehose_buffer.c:22:
+In file included from fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/vm_statistics.h:70:
+fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/Availability.h:192:19: warning: public framework header includes private framework header 'AvailabilityInternalPrivate.h' [-Wframework-include-private-from-public]
+  192 | #if __has_include(<AvailabilityInternalPrivate.h>)
+      |                   ^
+fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/Availability.h:193:12: warning: public framework header includes private framework header 'AvailabilityInternalPrivate.h' [-Wframework-include-private-from-public]
+  193 |   #include <AvailabilityInternalPrivate.h>
+      |            ^
+fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/Availability.h:311:19: warning: public framework header includes private framework header 'AvailabilityProhibitedInternal.h' [-Wframework-include-private-from-public]
+  311 | #if __has_include(<AvailabilityProhibitedInternal.h>)
+      |                   ^
+fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/Availability.h:312:12: warning: public framework header includes private framework header 'AvailabilityProhibitedInternal.h' [-Wframework-include-private-from-public]
+  312 |   #include <AvailabilityProhibitedInternal.h>
+      |            ^
+4 warnings generated.
+patching file drivers/ArmDTPlatform/ArmDTPlatform.cpp
+ArmDTPlatform: 1 object(s) in /build/builder/out/x12377/native-kexts/ArmDTPlatform
+patching file ArmCpu.cpp
+ArmCpu: 1 object(s) in /build/builder/out/x12377/native-kexts/ArmCpu
+/root/onepluspad-2pro-v0.9.1/output/builder/out/k27/kernel.macho
+==> 2026-12-13 15:47:03 RAM installer
+/dev/nvme0n1p2  116G   45G   66G   41% /
+{
+  "kernel_sha256": "6044fefcbe30b82764577ddc4b3eeb3de7cee39f10e33309bea1028f361a1c82",
+  "image_bytes": 100663296,
+  "payload_bytes": 54640640,
+  "payload_sha256": "8d94cdeb3aad8e4abc0c1969957eca2b080a2e43f58cbc2e1f09dc793e406ec2",
+  "initramfs_bytes": 3266667,
+  "session_seconds": 900,
+  "cmdline": "rdinit=/init erhai.installer=1 console=tty0 panic=10 softlockup_panic=1 cpuidle.off=1"
+}
+/root/onepluspad-2pro-v0.9.1/output/ram-installer/installer.img
+==> 2026-12-13 15:47:06 Desktop and system disk
+/dev/nvme0n1p2  116G   45G   65G   41% /
+Setting up a new Darling prefix at /home/builder/.darling
+Cannot create /home/builder/.darling: Permission denied
+Traceback (most recent call last):
+  File "/project/tools/build-support/utilities.py", line 191, in <module>
+    _container_compile()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/project/tools/build-support/utilities.py", line 110, in _container_compile
+    subprocess.run([ld, '-arch', 'arm64e', '-platform_version', 'macos', '14.0', '26.1',
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    '-syslibroot', sdk, '-o', binary, obj,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    *(v for f in frameworks for v in ('-framework', f)), '-lSystem'], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/project/tools/build-support/darwin-ld', '-arch', 'arm64e', '-platform_version', 'macos', '14.0', '26.1', '-syslibroot', '/build/driver-inputs/MacOSX26.1.sdk', '-o', PosixPath('/build/utilities/install/usr/local/bin/gop-shot'), PosixPath('/build/utilities/gop-shot.o'), '-framework', 'CoreFoundation', '-framework', 'CoreGraphics', '-framework', 'ImageIO', '-lSystem']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1919, in <module>
+    main()
+    ~~~~^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1799, in main
+    _dispatch(args, output, inputs, mode, data_size, memory_map)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1823, in _dispatch
+    runpy.run_path(str(REPO / 'tools/build-support/utilities.py'))['artifacts'](output, inputs, globals())
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build-support/utilities.py", line 162, in artifacts
+    build['graphics_compile'](output, inputs, 'utilities.py')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 1507, in graphics_compile
+    run(*docker, '-v', f'{link_service}:/link-service', image, *command)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/onepluspad-2pro-v0.9.1/src/tools/build", line 44, in run
+    subprocess.run([str(a) for a in args], check=True, **kwargs)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'run', '--rm', '--network', 'none', '--platform', 'linux/amd64', '--memory', '14g', '--memory-swap', '20g', '--cpus', '18', '--user', '0:0', '-v', '/root/onepluspad-2pro-v0.9.1/output:/build', '-v', '/root/onepluspad-2pro-v0.9.1/src:/project:ro', '-v', '/root/onepluspad-2pro-v0.8.1-HbNOW3IP/inputs/compile-cache:/compile-cache', '-e', 'CCACHE_DIR=/compile-cache/ccache', '-e', 'CCACHE_MAXSIZE=8G', '-e', 'CCACHE_NOHASHDIR=1', '-e', 'CCACHE_SLOPPINESS=include_file_ctime,include_file_mtime', '-e', 'CCACHE_COMPILERCHECK=content', '-e', 'MACOS_CCACHE=/usr/bin/ccache', '-e', 'SCCACHE_DIR=/compile-cache/sccache', '-e', 'SCCACHE_CACHE_SIZE=8G', '-w', '/build/turnip', '-e', 'HOME=/build', '-e', 'TMPDIR=/build/graphics-tmp', '-e', 'MACOS_SDK=/build/driver-inputs/MacOSX26.1.sdk', '-e', 'PYTHONDONTWRITEBYTECODE=1', '-e', 'PYTHONHASHSEED=1', '-e', 'ZERO_AR_DATE=1', '-e', 'JOBS=18', '-v', '/tmp/erhai-ld-arikdkhd:/link-service', 'gunyahvm-macos-kit-build:1a685a24600754c0', 'python3', '/project/tools/build-support/utilities.py']' returned non-zero exit status 1.
