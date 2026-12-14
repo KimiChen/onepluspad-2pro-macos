@@ -1,0 +1,66 @@
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.10.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.265s]
+Booting                                            OKAY [  0.289s]
+Finished. Total time: 2.579s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL download /sys/firmware/fdt -> $TMPDIR/tmpaxr1w12s/live.dtb
+SERIAL installer-device version
+Installed VERSION: {"disk_bytes": 475611004928, "memory_sha256": "0da92c1d0daa0a8189e7aec4ac0aaef19801f34d391dd3731cda5d6b8944ac72", "project_sha256": "2be02065b402fbb1634ca4aafcea64c43cd23fe02a336adc21e1619124f0074f", "root_code_sha256": "c1b493927e518956e579504fd82f5a30477d2711c6fe9f893722f25d7cb88934", "root_inputs_sha256": "80b697d562891711f51971dff3d7c63c04d189d19bc581e2663f588dd9f6f5e0", "version": "0.9.1"}
+Candidate VERSION: 0.10.1
+Project image: 2be02065b402fbb1634ca4aafcea64c43cd23fe02a336adc21e1619124f0074f -> d02a44cfca11ccec84f20e2887a54385493529b6310f629be0f2e76da30fa7f2
+PLAN download /dev/disk/by-partlabel/boot_a (verify Stage 0 and board UEFI match bundle; re-hook and trial-boot if changed)
+PLAN mkdir -p /run/esp; mount -t vfat -o ro /dev/sda16 /run/esp
+PLAN if [ -f /run/esp/EFI/DARWIN/BOOT.BIN ]; then sha256sum /run/esp/EFI/DARWIN/BOOT.BIN; fi
+PLAN if [ -f /run/esp/EFI/DARWIN/VERSION ]; then sha256sum /run/esp/EFI/DARWIN/VERSION; fi
+PLAN if [ -f /run/esp/EFI/UniXNU/UniXNU.efi ]; then sha256sum /run/esp/EFI/UniXNU/UniXNU.efi; fi
+PLAN test -f /run/esp/EFI/DARWIN/erhai-sensors.pack
+PLAN umount /run/esp
+PLAN when the ESP has no sensor pack:
+PLAN installer-device sensors
+PLAN download /run/sensors/persist.tar -> $WORK/opd2413-install/work-update-0101/sensors/persist.tar
+PLAN sha256sum /run/sensors/persist.tar
+PLAN make-erhai-sensor-pack.py -> $WORK/opd2413-install/work-update-0101/sensors/erhai-sensors.pack
+PLAN upload $WORK/opd2413-install/bundle-android-macos-0.10.1/BOOT.BIN -> /run/BOOT.BIN.NEW; sha256sum /run/BOOT.BIN.NEW
+PLAN when /run/esp/EFI/DARWIN/BOOT.BIN changes: cp /run/esp/EFI/DARWIN/BOOT.BIN /run/esp/EFI/DARWIN/BOOT.PREV.BIN.NEW && sync && mv /run/esp/EFI/DARWIN/BOOT.PREV.BIN.NEW /run/esp/EFI/DARWIN/BOOT.PREV.BIN && sync
+PLAN cp /run/BOOT.BIN.NEW /run/esp/EFI/DARWIN/BOOT.BIN.NEW && sync && mv /run/esp/EFI/DARWIN/BOOT.BIN.NEW /run/esp/EFI/DARWIN/BOOT.BIN && sync
+PLAN upload $WORK/opd2413-install/bundle-android-macos-0.10.1/VERSION -> /run/VERSION.NEW; sha256sum /run/VERSION.NEW
+PLAN cp /run/VERSION.NEW /run/esp/EFI/DARWIN/VERSION.NEW && sync && mv /run/esp/EFI/DARWIN/VERSION.NEW /run/esp/EFI/DARWIN/VERSION && sync
+PLAN upload $WORK/opd2413-install/bundle-android-macos-0.10.1/UniXNU.efi -> /run/UniXNU.efi.NEW; sha256sum /run/UniXNU.efi.NEW
+PLAN when /run/esp/EFI/UniXNU/UniXNU.efi changes: cp /run/esp/EFI/UniXNU/UniXNU.efi /run/esp/EFI/UniXNU/UniXNU.prev.efi.NEW && sync && mv /run/esp/EFI/UniXNU/UniXNU.prev.efi.NEW /run/esp/EFI/UniXNU/UniXNU.prev.efi && sync
+PLAN cp /run/UniXNU.efi.NEW /run/esp/EFI/UniXNU/UniXNU.efi.NEW && sync && mv /run/esp/EFI/UniXNU/UniXNU.efi.NEW /run/esp/EFI/UniXNU/UniXNU.efi && sync
+PLAN when boot_a Stage 0 or board UEFI differs: re-hook boot_a, park installer.img in boot_a, trial-boot with "erhai-reset-after=180", verify PMIC SDAM2 guard counters clear, then flash boot_a and readback; otherwise reboot via fastboot (boot_a untouched)
+Read-only update plan. Add --execute to apply updates; the Android and macos partitions are untouched.
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+Returned to fastboot without issuing storage write commands.

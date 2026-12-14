@@ -4,9 +4,9 @@
 
 - **设备**：OnePlus Pad 2 Pro（OPD2413），16 GB / 512 GB，国行
 - **ColorOS**：`OPD2413_16.0.10.600`（C.35）
-- **项目版本**：onepluspad-2pro-macos v0.9.1（`aa23e88`），2026-12-13 从 v0.8.1（`38402cfe6c13`）只重装 macOS 升级；布局 android-macos（Android userdata 16 GiB）
-- **平板 macOS 的局域网地址**：`10.0.22.120`，SSH 用户 `erhai`，用密钥登录（密钥位置不记录）。重装 macOS 会清空 Wi‑Fi、SSH 公钥等设置，地址也可能变，恢复方法见 `tablet-setup/`
-- **安装主机**：Apple M4 Mac
+- **项目版本**：onepluspad-2pro-macos v0.10.1（`5c7882b`），2026-12-14 从 v0.9.1 用 `update` 升级；再之前，2026-12-13 从 v0.8.1（`38402cfe6c13`）只重装 macOS 升到 v0.9.1（`aa23e88`）。布局 android-macos（Android userdata 16 GiB）
+- **平板 macOS 的局域网地址**：`10.0.22.120`，SSH 用户 `erhai`，用密钥登录（密钥位置不记录）。重装 macOS 会清空 Wi‑Fi、SSH 公钥等设置，地址也可能变，恢复方法见 `tablet-setup/`。升到 0.10.1 用的是 `update`，不影响这些设置
+- **安装主机**：Apple M4 Mac mini。刷机时平板要接背面的雷雳口，接前面板 USB‑C 口时 fastboot 不应答
 - **构建主机**：x86_64 Linux + Docker + KVM，文件里写作 `BUILD_HOST`
 
 ## 时间线与目录
@@ -22,6 +22,7 @@
 | `video-encode/` | UU 远程和屏幕共享的对照实验、#210/#211 的草稿、SM8750 HEVC 4:4:4 硬件能力调查；`tools/` 里是 VideoToolbox 能力探测程序和测量脚本，`data/` 里是屏幕共享 15 分钟的监控记录 | 已提交 [#210](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/210)、[#211](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/211)。这块 VPU 不能硬件编码 HEVC 4:4:4 |
 | `upgrade-0.9.1/` | 2026-12-13 从 0.8.1 升到 0.9.1：构建主机上的两阶段构建脚本和日志、只重装 macOS 的预览和执行日志、安装包清单 | 升级成功并已进桌面；Android 和分区表不变，本机身份保留。构建主机要按「UID 57631 编译、root 打系统卷」分两阶段跑，空间只够勉强绕过预检 |
 | `tablet-setup/` | 重装 macOS 后恢复平板设置的脚本：SSH 密钥（文件只在本机 `~/.ssh/tablet-erhai/`，不提交）、免密 sudo、关闭屏幕共享高性能模式、接电源不休眠 | 2026-12-13 已在 0.9.1 上恢复这几项 |
+| `upgrade-0.10.1/` | 2026-12-14 用 `update` 从 0.9.1 升到 0.10.1：预览和执行日志、安装包清单、安装包和预览的核对脚本，以及 fastboot 在前面板 USB 口卡住的排查 | 升级成功并已进桌面，用时 68 秒。只换了 ESP 上的 `BOOT.BIN` 和 `VERSION`，`boot_a`、系统盘和数据都没写，没有回滚。fastboot 要接 Mac mini 背面的雷雳口 |
 
 ## 脱敏
 
@@ -43,7 +44,7 @@
 
 ## 待办
 
-- 升级到 0.9.1 后，平板上 erhai 账号回到默认密码，确认已用 `passwd` 改掉。SSH、免密 sudo、屏幕共享和睡眠设置已恢复（见 `tablet-setup/`）。
+- 升级到 0.9.1 后，平板上 erhai 账号回到默认密码，确认已用 `passwd` 改掉。SSH、免密 sudo、屏幕共享和睡眠设置已恢复（见 `tablet-setup/`）。0.10.1 的 `update` 不会改变这些设置。
 - #210 的修法：给 `ProfileLevel` 补上可选值列表，并让 HEVC 编码器支持按 `ProfileLevel` 选择。硬件做不了 4:4:4，所以只能改能力声明或降级，详见 `video-encode/hevc-conclusions.md`。代码从 `main` 切新分支改。
 - #211 已在上游 0.9.1 修复（#209 也已关闭）。可以用 `video-encode/tools/measure.sh` 在 UU 推流时复测一下。
 - UU 远程的低延迟码率控制为什么建不起会话（报 -12902），还没查清。
@@ -51,7 +52,7 @@
 ## 接手说明
 
 - **构建**：只能在 x86_64 Linux 上跑，需要 Docker 和 KVM。Apple Silicon 的 Mac 上没有 Docker 和 `/dev/kvm`，构建不了。0.8.1 打包的步骤见 `install/build-android-macos-bundle.sh`；0.9.1 在构建主机上为什么要分两阶段、怎么腾空间，见 `upgrade-0.9.1/README.md`。
-- **安装和升级**：在 Mac 上用 `tools/install` 完成。系统盘不变的新版本用 `tools/install update`；系统盘变了就只重装 macOS（`--keep-android-linux`，这个布局还要加 `--android-backup`），做法见 `upgrade-0.9.1/README.md`。这台平板装了 Android，不要在 ColorOS 里做 OTA（见上游 #170）。如果安装中途因为 `ioreg` 报错停下，用 `resume` 加 `--port` 指定串口续装，详见 `slot-a-local-ota/README.md` 的「后续」一节。
+- **安装和升级**：在 Mac 上用 `tools/install` 完成。系统盘不变的新版本用 `tools/install update`；系统盘变了就只重装 macOS（`--keep-android-linux`，这个布局还要加 `--android-backup`），做法见 `upgrade-0.9.1/README.md`。`update` 的做法和核对脚本见 `upgrade-0.10.1/`，先跑 `tools/verify_bundle.py` 核对安装包，再用 `tools/check_preview.py` 核对预览。在 Mac mini 上刷机，平板要接背面雷雳口。这台平板装了 Android，不要在 ColorOS 里做 OTA（见上游 #170）。如果安装中途因为 `ioreg` 报错停下，用 `resume` 加 `--port` 指定串口续装，详见 `slot-a-local-ota/README.md` 的「后续」一节。
 - **连平板**：`ssh erhai@10.0.22.120`（用密钥登录）。查系统日志要用 `/usr/bin/log`。
 - **测量脚本**：`video-encode/tools/` 里的 `.sh` 都在平板上运行，比如：
 
