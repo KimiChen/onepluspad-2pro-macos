@@ -1,0 +1,76 @@
+{
+  "serial": "SERIAL",
+  "rootfs_sha256": "161317c82f76e303eb10fe606e1aac55b8ec8d7670a9488c0bc93d35a58300d7",
+  "container": "ubuntu@sha256:33ceb71981b602c1a7443a53469e4dba065f7503eab3078a2d7a57a2ab987517",
+  "images": {
+    "linux_rootfs": {
+      "bytes": 10364955016,
+      "sha256": "de39a6832e8c0d9ae253f63738a8894fad0c4c83de0d104d5dabbacd3dac6277",
+      "partition_bytes": 64424509440
+    },
+    "linux_data": {
+      "bytes": 7616107636,
+      "sha256": "408d8fc021cbacdc5f50b303b68a601cc57b5d452903cff197c212b294a409a8",
+      "partition_bytes": 412283285504
+    }
+  },
+  "sparse_converter": {
+    "inputs": {
+      "source_lock_sha256": "ef932bfb7508efc7fa857727ebf5c9f32215696c7e2e3fdb610b7a89f01a23e3",
+      "builder_sha256": "dcb68f7a1eb4dcdd32026343a44a278553aeea5b994e69fd4f8d9b3784529051",
+      "compiler_sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88",
+      "compiler_version": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+    },
+    "upstream": {
+      "file": "ext2simg.c",
+      "url": "https://android.googlesource.com/platform/external/e2fsprogs/+/1e498908c6ac13b4d5ec0117f4ddcd577aac607e/contrib/android/ext2simg.c",
+      "commit": "1e498908c6ac13b4d5ec0117f4ddcd577aac607e",
+      "sha256": "92789785f04be823ec70ec5e4f6b7c4b2e32ea2060b04009d53f27da7cf938f3",
+      "license": "Apache-2.0"
+    },
+    "packages": [
+      {
+        "file": "comerr-dev_2.1-1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/comerr-dev_2.1-1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+        "sha256": "e457b55be696c176d88e82baff0369b1c5d57f69e5b54f8898fae44892d16adc"
+      },
+      {
+        "file": "libext2fs-dev_1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+        "url": "https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/libext2fs-dev_1.47.0-2.4~exp1ubuntu4.1_amd64.deb",
+        "sha256": "2aa2f4694b72e11a6501964266b6d54acc2c49e6af7c0c97d2433032edfdefa8"
+      },
+      {
+        "file": "android-libsparse-dev_34.0.4-1build3_amd64.deb",
+        "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libsparse-dev_34.0.4-1build3_amd64.deb",
+        "sha256": "7a3859eb332d71d40f310d94c1edb41a4efd3cec91a7863634258224de5c9e4b"
+      },
+      {
+        "file": "android-libsparse_34.0.4-1build3_amd64.deb",
+        "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libsparse_34.0.4-1build3_amd64.deb",
+        "sha256": "13cb7e0de09de756af8f9487226042239dc6405e318e08e995e3420df3f98a31"
+      },
+      {
+        "file": "android-libbase_34.0.4-1build3_amd64.deb",
+        "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libbase_34.0.4-1build3_amd64.deb",
+        "sha256": "528842562fdf34b62fedbd6c49733cd583ec249820575ce913062232431155d8"
+      },
+      {
+        "file": "android-liblog_34.0.4-1build3_amd64.deb",
+        "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-liblog_34.0.4-1build3_amd64.deb",
+        "sha256": "2b91d308ce13d133b69076a3f1fb254dccb51b72dfc216b1865d40a5cf1b53b2"
+      }
+    ],
+    "outputs_sha256": {
+      "ext2simg": "63da0cfa08de9dc1c8f712ada9448cb1d9b6d014a44c3de3ce9e84e515712c3b",
+      "sysroot/usr/lib/x86_64-linux-gnu/android/libbase.so.0": "f10c0c5336db5dea2e6dc8b4ca4318865e7c012b333a9380f0883217894839c2",
+      "sysroot/usr/lib/x86_64-linux-gnu/android/liblog.so.0": "008f024306a0c8187c4739c0f2c3e5aff29f0100a0cbdc68746962a910548018",
+      "sysroot/usr/lib/x86_64-linux-gnu/android/libsparse.so.0": "aae422f2e331ef9e9a4684316ebc6bbaf1f2978531bd6daa7ad050a4c57043fa"
+    }
+  },
+  "test_recovery_seconds": 0,
+  "ubuntu_sha256": {
+    "boot": "784d6456c7d743b0524d9c8cf346132e319220d439bbf6dee9b48ba1c21771b1",
+    "init_boot": "2bd3cd7552c0a20847587395d3f5279099dd8c7697634ccb0fd957bbd19b4dec",
+    "vendor_boot": "76898966f15294106a01eb00aaa3ad4aafef2a5910fac6a42b6fc27a2e836931"
+  }
+}

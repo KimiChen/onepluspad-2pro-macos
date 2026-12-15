@@ -1,0 +1,31 @@
+423afbab7cc195f1187a5ac91bdc4e00c1eb0fb717db1b16bf0c7761899e962a  /run/prepare-dualboot.py
+Disk /dev/sda: 124196864 sectors, 473.8 GiB
+Model: KLUFG4NHHB-F0G1 
+Sector size (logical/physical): 4096/4096 bytes
+Disk identifier (GUID): <redacted>
+Partition table holds up to 32 entries
+Main partition table begins at sector 2 and ends at sector 2
+First usable sector is 6, last usable sector is 124196858
+Partitions will be aligned on 2-sector boundaries
+Total free space is 0 sectors (0 bytes)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1               6               7   8.0 KiB     A02C  ssd
+   2               8           16391   64.0 MiB    A026  persist
+   3           16392           16647   1024.0 KiB  A01F  misc
+   4           16648           16775   512.0 KiB   A02D  keystore
+   5           16776           16903   512.0 KiB   FFFF  frp
+   6           16904           16919   64.0 KiB    FFFF  vbmeta_system_a
+   7           16920           16935   64.0 KiB    FFFF  vbmeta_system_b
+   8           16936           16951   64.0 KiB    FFFF  vbmeta_vendor_a
+   9           16952           16967   64.0 KiB    FFFF  vbmeta_vendor_b
+  10           16968           33351   64.0 MiB    FFFF  metadata
+  11           33352           98887   256.0 MiB   A01C  rawdump
+  12           98888          107243   32.6 MiB    FFFF  splash_odm
+  13          107244          369387   1024.0 MiB  FFFF  hybridswap
+  14          369388         3617585   12.4 GiB    FFFF  super
+  15         3617586       124196858   460.0 GiB   A03A  userdata
+
+New layout: Android 16 GiB, Linux root 60 GiB, Linux home uses the remainder.
+Saved /run/erhai-gpt-backup.bin and /run/erhai-gpt-backup.json. Copy both to the host before applying.
+preview exit 0

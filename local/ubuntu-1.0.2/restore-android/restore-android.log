@@ -1,0 +1,139 @@
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.10.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.269s]
+Booting                                            OKAY [  0.289s]
+Finished. Total time: 2.569s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586      124196858    493892702208  userdata
+PLAN sync; reboot-bootloader; fastboot flash boot_a installer.img; fastboot boot installer.img; sha256sum /dev/disk/by-partlabel/boot_a
+PLAN upload saved gpt.bin to RAM; sgdisk --load-backup=/run/restore-gpt.bin /dev/sda
+PLAN fastboot erase userdata; fastboot erase metadata
+PLAN fastboot -s SERIAL -S 256M flash init_boot_a $WORK/opd2413-install/work-fresh-20261212/backup/android/init_boot_a.img
+PLAN fastboot -s SERIAL -S 256M flash vendor_boot_a $WORK/opd2413-install/work-fresh-20261212/backup/android/vendor_boot_a.img
+PLAN fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/work-fresh-20261212/backup/android/boot_a.img
+PLAN fastboot reboot
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar partition-size:boot_a
+partition-size:boot_a:  0x6000000
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/bundle-android-macos-0.10.1/installer.img
+Sending 'boot_a' (98304 KB)                        OKAY [  2.331s]
+Writing 'boot_a'                                   OKAY [  0.082s]
+Finished. Total time: 2.456s
+HOST fastboot -s SERIAL getvar current-slot
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar is-userspace
+is-userspace: no
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL getvar unlocked
+unlocked: yes
+Finished. Total time: 0.007s
+HOST fastboot -s SERIAL boot $WORK/opd2413-install/bundle-android-macos-0.10.1/installer.img
+Sending 'boot.img' (98304 KB)                      OKAY [  2.269s]
+Booting                                            OKAY [  0.289s]
+Finished. Total time: 2.574s
+SERIAL installer-device inspect
+Number  First LBA      Last LBA       Bytes           Name
+     1              6              7            8192  ssd
+     2              8          16391        67108864  persist
+     3          16392          16647         1048576  misc
+     4          16648          16775          524288  keystore
+     5          16776          16903          524288  frp
+     6          16904          16919           65536  vbmeta_system_a
+     7          16920          16935           65536  vbmeta_system_b
+     8          16936          16951           65536  vbmeta_vendor_a
+     9          16952          16967           65536  vbmeta_vendor_b
+    10          16968          33351        67108864  metadata
+    11          33352          98887       268435456  rawdump
+    12          98888         107243        34226176  splash_odm
+    13         107244         369387      1073741824  hybridswap
+    14         369388        3617585     13304619008  super
+    15        3617586        7811889     17179869184  userdata
+    16        7813120        8075263      1073741824  macos_esp
+    17        8075264        8077311         8388608  macos_nvram
+    18        8077312      124196858    475625664512  macos
+SERIAL sha256sum /dev/disk/by-partlabel/boot_a
+SERIAL upload $WORK/opd2413-install/work-fresh-20261212/backup/gpt.bin -> /run/restore-gpt.bin (5632 bytes)
+SERIAL upload 100% (5632 of 5632 bytes)
+SERIAL sha256sum /run/restore-gpt.bin
+SERIAL blockdev --setrw /dev/sda
+SERIAL sgdisk --load-backup=/run/restore-gpt.bin /dev/sda
+SERIAL sgdisk --verify /dev/sda
+SERIAL installer-device inspect
+SERIAL sync; (sleep 1; reboot-bootloader) >/dev/null 2>&1 &
+HOST fastboot -s SERIAL getvar current-slot
+< waiting for SERIAL>
+current-slot: a
+Finished. Total time: 0.008s
+HOST fastboot -s SERIAL erase userdata
+******** Did you mean to fastboot format this f2fs partition?
+Erasing 'userdata'                                 OKAY [  0.082s]
+Finished. Total time: 0.099s
+HOST fastboot -s SERIAL erase metadata
+******** Did you mean to fastboot format this f2fs partition?
+Erasing 'metadata'                                 OKAY [  0.007s]
+Finished. Total time: 0.024s
+HOST fastboot -s SERIAL -S 256M flash init_boot_a $WORK/opd2413-install/work-fresh-20261212/backup/android/init_boot_a.img
+Sending 'init_boot_a' (8192 KB)                    OKAY [  0.189s]
+Writing 'init_boot_a'                              OKAY [  0.006s]
+Finished. Total time: 0.236s
+HOST fastboot -s SERIAL -S 256M flash vendor_boot_a $WORK/opd2413-install/work-fresh-20261212/backup/android/vendor_boot_a.img
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.270s]
+Writing 'vendor_boot_a'                            OKAY [  0.062s]
+Finished. Total time: 2.374s
+HOST fastboot -s SERIAL -S 256M flash boot_a $WORK/opd2413-install/work-fresh-20261212/backup/android/boot_a.img
+Sending 'boot_a' (98304 KB)                        OKAY [  2.275s]
+Writing 'boot_a'                                   OKAY [  0.062s]
+Finished. Total time: 2.380s
+HOST fastboot -s SERIAL reboot
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+Original Android boot and saved GPT restored. Complete Android setup again.
+This does not recover erased files or old Linux/macOS filesystems. Keep the bootloader unlocked.

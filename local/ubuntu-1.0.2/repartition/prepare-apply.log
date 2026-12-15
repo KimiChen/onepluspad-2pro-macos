@@ -1,0 +1,56 @@
+Disk /dev/sda: 124196864 sectors, 473.8 GiB
+Model: KLUFG4NHHB-F0G1 
+Sector size (logical/physical): 4096/4096 bytes
+Disk identifier (GUID): <redacted>
+Partition table holds up to 32 entries
+Main partition table begins at sector 2 and ends at sector 2
+First usable sector is 6, last usable sector is 124196858
+Partitions will be aligned on 2-sector boundaries
+Total free space is 0 sectors (0 bytes)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1               6               7   8.0 KiB     A02C  ssd
+   2               8           16391   64.0 MiB    A026  persist
+   3           16392           16647   1024.0 KiB  A01F  misc
+   4           16648           16775   512.0 KiB   A02D  keystore
+   5           16776           16903   512.0 KiB   FFFF  frp
+   6           16904           16919   64.0 KiB    FFFF  vbmeta_system_a
+   7           16920           16935   64.0 KiB    FFFF  vbmeta_system_b
+   8           16936           16951   64.0 KiB    FFFF  vbmeta_vendor_a
+   9           16952           16967   64.0 KiB    FFFF  vbmeta_vendor_b
+  10           16968           33351   64.0 MiB    FFFF  metadata
+  11           33352           98887   256.0 MiB   A01C  rawdump
+  12           98888          107243   32.6 MiB    FFFF  splash_odm
+  13          107244          369387   1024.0 MiB  FFFF  hybridswap
+  14          369388         3617585   12.4 GiB    FFFF  super
+  15         3617586       124196858   460.0 GiB   A03A  userdata
+
+New layout: Android 16 GiB, Linux root 60 GiB, Linux home uses the remainder.
+Applying the layout. Android data will no longer be usable.
+The operation has completed successfully.
+
+
+Warning: There is a gap between the secondary partition table (ending at sector
+124196859) and the secondary metadata (sector 124196863).
+This is helpful in some exotic configurations, but is generally ill-advised.
+Using 'k' on the experts' menu can adjust this gap.
+
+Warning: There is a gap between the main partition table (ending sector 2)
+and the first usable sector (6). This is helpful in some exotic configurations,
+but is unusual. The util-linux fdisk program often creates disks like this.
+Using 'j' on the experts' menu can adjust this gap.
+
+Warning: The size of the partition table (4096 bytes) is less than the minimum
+required by the GPT specification. Most OSes and tools seem to work fine on
+such disks, but this is a violation of the GPT specification and so may cause
+problems.
+
+Caution: Partition 17 doesn't end on a 2-sector boundary. This may
+result in problems with some disk encryption tools.
+
+No problems found. 1230 free sectors (4.8 MiB) available in 1
+segments, the largest of which is 1230 (4.8 MiB) in size.
+
+Layout written. Reboot to Fastboot, erase userdata, metadata and frp, then boot Android.
+Keep the GPT backup on the host. Do not run the preparation step again.
+apply exit 0

@@ -1,0 +1,4 @@
+127.0.0.1 - - [16/Dec/2026 05:02:38] "HEAD /rootfs.squashfs HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 05:02:38] "GET /prepare-dualboot.py HTTP/1.1" 200 -
+192.168.77.2 - - [16/Dec/2026 05:03:10] "GET /rootfs.squashfs HTTP/1.1" 200 -
+192.168.77.2 - - [16/Dec/2026 05:06:27] "GET /prepare-dualboot.py HTTP/1.1" 200 -

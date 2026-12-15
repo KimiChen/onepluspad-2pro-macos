@@ -1,0 +1,21 @@
+{
+  "status": "WRITTEN_AND_BOOT_TRIPLET_VERIFIED; first boot acceptance pending",
+  "serial": "SERIAL",
+  "images": {
+    "linux_rootfs": {
+      "bytes": 10364955016,
+      "sha256": "de39a6832e8c0d9ae253f63738a8894fad0c4c83de0d104d5dabbacd3dac6277",
+      "partition_bytes": 64424509440
+    },
+    "linux_data": {
+      "bytes": 7616107636,
+      "sha256": "408d8fc021cbacdc5f50b303b68a601cc57b5d452903cff197c212b294a409a8",
+      "partition_bytes": 412283285504
+    }
+  },
+  "ubuntu_sha256": {
+    "boot": "784d6456c7d743b0524d9c8cf346132e319220d439bbf6dee9b48ba1c21771b1",
+    "init_boot": "2bd3cd7552c0a20847587395d3f5279099dd8c7697634ccb0fd957bbd19b4dec",
+    "vendor_boot": "76898966f15294106a01eb00aaa3ad4aafef2a5910fac6a42b6fc27a2e836931"
+  }
+}

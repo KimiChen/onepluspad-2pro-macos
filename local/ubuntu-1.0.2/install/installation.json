@@ -1,0 +1,7 @@
+{
+  "project_version": "1.0.2",
+  "serial": "SERIAL",
+  "rootfs_sha256": "161317c82f76e303eb10fe606e1aac55b8ec8d7670a9488c0bc93d35a58300d7",
+  "prepared_at": "2026-12-15T21:19:19.248145+00:00",
+  "partition_layout": "existing linux_rootfs and linux_data; GPT unchanged"
+}

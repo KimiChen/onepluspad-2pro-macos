@@ -1,0 +1,14 @@
+  fetching https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/comerr-dev_2.1-1.47.0-2.4~exp1ubuntu4.1_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/libext2fs-dev_1.47.0-2.4~exp1ubuntu4.1_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libsparse-dev_34.0.4-1build3_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libsparse_34.0.4-1build3_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libbase_34.0.4-1build3_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-liblog_34.0.4-1build3_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/main/s/squashfs-tools/squashfs-tools_4.6.1-1build1_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/main/l/lzo2/liblzo2-2_2.10-2build4_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/main/a/attr/libattr1_2.5.2-1ubuntu0.1_amd64.deb
+  fetching https://archive.ubuntu.com/ubuntu/pool/main/a/attr/attr_2.5.2-1ubuntu0.1_amd64.deb
+Running docker
+Running timeout
+Running timeout
+Private installation images prepared; no tablet partition written
