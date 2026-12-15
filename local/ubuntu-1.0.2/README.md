@@ -132,7 +132,7 @@ mainline 的安装器要在 Android 里用 `su` 读写分区，所以要先装 K
 ## 遗留
 
 - `frp` 没擦，Android 里可能设不了锁屏和指纹。
-- 构建主机 `out/install-device/images/` 里的两份安装镜像约 17 GiB，已经用不到，可以删；以后重装时 `prepare` 会重新生成。rootfs 三段分片（约 4.2 GiB）也可以删，拼好的整份还在。
+- 构建主机 `out/install-device/images/` 里的两份安装镜像（约 17 GiB）和 rootfs 三段分片（约 4.1 GiB）已在 2026-12-16 经设备主人同意删除，空闲从 39 GiB 增加到 60 GiB。以后重装时 `prepare` 会用拼好的整份 `out/desktop-root/rootfs.squashfs`（`161317c8…`，仍在）重新生成安装镜像。分片删掉后，`SHA256SUMS` 里那三行分片校验没法再跑。
 - 平板上已经没有 macOS：`tablet-setup/` 和 macOS 的局域网地址、SSH 都只作历史记录。Ubuntu 的账户由设备主人自己设置，这里不记录。
 
 ## 文件

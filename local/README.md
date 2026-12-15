@@ -47,7 +47,7 @@
 ## 待办
 
 - 平板 Android 的 `frp` 没擦（bootloader 不允许），Android 里可能设不了锁屏和指纹，需要时再处理，见 `ubuntu-1.0.2/`。
-- 构建主机上 Ubuntu 的两份安装镜像（约 17 GiB）和 rootfs 分片（约 4.2 GiB）可以删，要先问设备主人。
+- ~~构建主机上 Ubuntu 的两份安装镜像和 rootfs 分片可以删~~：2026-12-16 经设备主人同意已删除，构建主机空闲从 39 GiB 增加到 60 GiB。拼好的整份 rootfs、Android 三件套备份和原厂分区表备份都保留。
 - 平板已不再运行 macOS，下面几条 macOS 项目的事要复测，得先重新装回 macOS。
 - 升级到 0.9.1 后，平板上 erhai 账号回到默认密码，确认已用 `passwd` 改掉。SSH、免密 sudo、屏幕共享和睡眠设置已恢复（见 `tablet-setup/`）。0.10.1 的 `update` 不会改变这些设置。（macOS 已移除，不再适用）
 - #210 的修法：给 `ProfileLevel` 补上可选值列表，并让 HEVC 编码器支持按 `ProfileLevel` 选择。硬件做不了 4:4:4，所以只能改能力声明或降级，详见 `video-encode/hevc-conclusions.md`。代码从 `main` 切新分支改。
